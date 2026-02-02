@@ -1,0 +1,375 @@
+# Examples
+
+This page provides practical examples for common Retro-Refiner use cases.
+
+## Table of Contents
+
+- [Local ROM Collections](#local-rom-collections)
+- [Fetching from Myrient](#fetching-from-myrient)
+- [Fetching from Archive.org](#fetching-from-archiveorg)
+- [Combining Local and Remote Sources](#combining-local-and-remote-sources)
+- [Filtering and Customization](#filtering-and-customization)
+- [Output Options](#output-options)
+- [Advanced Examples](#advanced-examples)
+
+---
+
+## Local ROM Collections
+
+### Refine a single system folder
+
+```bash
+# Process a local NES ROM folder
+python retro-refiner.py -s /path/to/roms/nes
+
+# Dry run (default) - see what would be selected without copying
+python retro-refiner.py -s /path/to/roms/snes
+
+# Actually copy the refined set
+python retro-refiner.py -s /path/to/roms/genesis --commit
+```
+
+### Refine an entire ROM collection with multiple systems
+
+```bash
+# Process all system subfolders (nes/, snes/, genesis/, etc.)
+python retro-refiner.py -s /path/to/roms --commit
+
+# Process only specific systems from a collection
+python retro-refiner.py -s /path/to/roms --systems nes snes gba --commit
+```
+
+### Use symbolic links to save disk space
+
+```bash
+# Create symlinks instead of copying files
+python retro-refiner.py -s /path/to/roms --link --commit
+
+# Use hard links (same filesystem only, but saves space)
+python retro-refiner.py -s /path/to/roms --hardlink --commit
+```
+
+### Specify a custom destination
+
+```bash
+# Output to a specific directory
+python retro-refiner.py -s /path/to/roms -d /path/to/output --commit
+
+# Output to a USB drive
+python retro-refiner.py -s ~/ROMs -d /Volumes/RetroUSB/roms --commit
+```
+
+---
+
+## Fetching from Myrient
+
+[Myrient](https://myrient.erista.me/) hosts No-Intro and Redump ROM sets. Retro-Refiner can fetch directly from their servers.
+
+### Fetch a single system (No-Intro)
+
+```bash
+# Vectrex (small set, good for testing)
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/GCE%20-%20Vectrex/" --commit
+
+# NES
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" --commit
+
+# SNES
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" --commit
+
+# Game Boy Advance
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" --commit
+
+# Sega Genesis / Mega Drive
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" --commit
+```
+
+### Fetch CD-based systems (Redump)
+
+```bash
+# PlayStation
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" --commit
+
+# Sega CD
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sega%20-%20Mega-CD%20-%20Sega%20CD/" --commit
+
+# Sega Saturn
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sega%20-%20Saturn/" --commit
+
+# TurboGrafx-CD
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/NEC%20-%20PC%20Engine%20CD%20-%20TurboGrafx-CD/" --commit
+```
+
+### Skip confirmation prompt for automated scripts
+
+```bash
+# Use --yes to skip the download confirmation
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" --yes --commit
+```
+
+---
+
+## Fetching from Archive.org
+
+[Archive.org](https://archive.org/) hosts various ROM collections. Use direct links to collection folders.
+
+### Example Archive.org sources
+
+```bash
+# Generic Archive.org collection (replace with actual URL)
+python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --commit
+
+# With confirmation skip for scripting
+python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --yes --commit
+```
+
+> **Note:** Archive.org URLs vary by collection. Browse to find the download directory URL ending in `/`.
+
+---
+
+## Combining Local and Remote Sources
+
+### Merge local ROMs with remote source
+
+```bash
+# Prefer local ROMs, fill gaps from remote
+python retro-refiner.py \
+  -s /path/to/local/roms \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
+  --prefer-source /path/to/local/roms \
+  --commit
+```
+
+### Combine multiple remote sources
+
+```bash
+# Fetch from multiple Myrient paths
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
+  --commit
+```
+
+### Update an existing collection with new releases
+
+```bash
+# Your existing refined set + remote source for updates
+python retro-refiner.py \
+  -s /path/to/existing/refined \
+  -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
+  --prefer-source /path/to/existing/refined \
+  --commit
+```
+
+---
+
+## Filtering and Customization
+
+### Filter by game name patterns
+
+```bash
+# Only Mario games
+python retro-refiner.py -s /path/to/roms --include "*Mario*" --commit
+
+# Multiple franchises
+python retro-refiner.py -s /path/to/roms \
+  --include "*Mario*" \
+  --include "*Zelda*" \
+  --include "*Metroid*" \
+  --commit
+
+# Exclude specific games
+python retro-refiner.py -s /path/to/roms --exclude "*Golf*" --exclude "*Tennis*" --commit
+
+# Combine include and exclude
+python retro-refiner.py -s /path/to/roms \
+  --include "*Mario*" \
+  --exclude "*Olympics*" \
+  --commit
+```
+
+### Filter by year
+
+```bash
+# Only games from 1985-1995
+python retro-refiner.py -s /path/to/roms --year-from 1985 --year-to 1995 --commit
+
+# Only games from 1990 onwards
+python retro-refiner.py -s /path/to/roms --year-from 1990 --commit
+```
+
+### Region priority customization
+
+```bash
+# Prefer Japanese versions first
+python retro-refiner.py -s /path/to/roms --region-priority "Japan,USA,Europe" --commit
+
+# Europe first (for PAL collections)
+python retro-refiner.py -s /path/to/roms --region-priority "Europe,USA,Japan" --commit
+
+# Keep both USA and Japan versions
+python retro-refiner.py -s /path/to/roms --keep-regions "USA,Japan" --commit
+```
+
+### Include/exclude special ROM types
+
+```bash
+# Include beta and prototype ROMs
+python retro-refiner.py -s /path/to/roms --include-betas --commit
+
+# Exclude prototypes (included by default)
+python retro-refiner.py -s /path/to/roms --exclude-protos --commit
+
+# Include unlicensed games
+python retro-refiner.py -s /path/to/roms --include-unlicensed --commit
+```
+
+---
+
+## Output Options
+
+### Generate playlists
+
+```bash
+# Generate M3U playlists for each system
+python retro-refiner.py -s /path/to/roms --playlists --commit
+
+# Generate EmulationStation gamelist.xml files
+python retro-refiner.py -s /path/to/roms --gamelist --commit
+
+# Generate RetroArch .lpl playlists
+python retro-refiner.py -s /path/to/roms --retroarch-playlists /path/to/retroarch/playlists --commit
+
+# All playlist types
+python retro-refiner.py -s /path/to/roms --playlists --gamelist --commit
+```
+
+### Flat output (no system subfolders)
+
+```bash
+# All ROMs in one folder (useful for single-system devices)
+python retro-refiner.py -s /path/to/roms/nes --flat --commit
+```
+
+### Strict 1G1R mode
+
+```bash
+# Exactly one ROM per game, no exceptions
+python retro-refiner.py -s /path/to/roms --1g1r --commit
+```
+
+---
+
+## Advanced Examples
+
+### Build a curated handheld collection
+
+```bash
+# Game Boy family for a handheld device
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
+  -d /Volumes/Handheld/roms \
+  --playlists \
+  --yes \
+  --commit
+```
+
+### Build a "best of" collection
+
+```bash
+# Top Nintendo franchises only
+python retro-refiner.py \
+  -s /path/to/full/collection \
+  --include "*Mario*" \
+  --include "*Zelda*" \
+  --include "*Metroid*" \
+  --include "*Pokemon*" \
+  --include "*Kirby*" \
+  --include "*Donkey Kong*" \
+  -d /path/to/best-of \
+  --playlists \
+  --gamelist \
+  --commit
+```
+
+### Retro-only collection (pre-2000)
+
+```bash
+python retro-refiner.py \
+  -s /path/to/roms \
+  --year-to 1999 \
+  --systems nes snes genesis tg16 \
+  -d /path/to/retro \
+  --commit
+```
+
+### MAME arcade filtering
+
+```bash
+# Filter MAME set by category
+python retro-refiner.py \
+  -s /path/to/mame/roms \
+  --systems mame \
+  --genres "platformer,shooter,puzzle" \
+  --commit
+
+# Exclude adult games
+python retro-refiner.py -s /path/to/mame/roms --no-adult --commit
+
+# Skip CHD files (save space)
+python retro-refiner.py -s /path/to/mame/roms --no-chd --commit
+```
+
+### Verbose output for debugging
+
+```bash
+# See detailed filtering decisions
+python retro-refiner.py -s /path/to/roms -v
+
+# Verbose with network source
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/GCE%20-%20Vectrex/" -v
+```
+
+### Using a config file
+
+```bash
+# Generate default config
+python retro-refiner.py -s /path/to/roms  # Creates retro-refiner.yaml on first run
+
+# Use a specific config
+python retro-refiner.py --config /path/to/my-config.yaml --commit
+
+# Config file example (retro-refiner.yaml):
+# region_priority: "USA,Europe,Japan"
+# include:
+#   - "*Mario*"
+#   - "*Zelda*"
+# playlists: true
+# gamelist: true
+```
+
+---
+
+## Quick Reference
+
+| Task | Command |
+|------|---------|
+| Dry run (preview) | `python retro-refiner.py -s SOURCE` |
+| Actually copy files | `python retro-refiner.py -s SOURCE --commit` |
+| Use symlinks | `python retro-refiner.py -s SOURCE --link --commit` |
+| Custom destination | `python retro-refiner.py -s SOURCE -d DEST --commit` |
+| Specific systems | `python retro-refiner.py -s SOURCE --systems nes snes --commit` |
+| Filter by name | `python retro-refiner.py -s SOURCE --include "*Mario*" --commit` |
+| Skip confirmation | `python retro-refiner.py -s URL --yes --commit` |
+| Generate playlists | `python retro-refiner.py -s SOURCE --playlists --commit` |
+| Verbose output | `python retro-refiner.py -s SOURCE -v` |
+
+---
+
+See also:
+- [[Quick-Start]] - Getting started guide
+- [[Command-Line-Reference]] - Full list of options
+- [[Configuration]] - Config file documentation
+- [[Network-Sources]] - More on fetching from URLs

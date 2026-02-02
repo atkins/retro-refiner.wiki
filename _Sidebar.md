@@ -7,6 +7,7 @@
 ### Getting Started
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
+- [Examples](Examples)
 - [Configuration](Configuration)
 
 ---
