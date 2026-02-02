@@ -5,6 +5,7 @@ This page provides practical examples for common Retro-Refiner use cases.
 ## Table of Contents
 
 - [Local ROM Collections](#local-rom-collections)
+- [Using Symlinks: Full Archive + Refined Set](#using-symlinks-full-archive--refined-set-without-duplication)
 - [Fetching from Myrient](#fetching-from-myrient)
 - [Fetching from Archive.org](#fetching-from-archiveorg)
 - [Combining Local and Remote Sources](#combining-local-and-remote-sources)
@@ -39,15 +40,103 @@ python retro-refiner.py -s /path/to/roms --commit
 python retro-refiner.py -s /path/to/roms --systems nes snes gba --commit
 ```
 
-### Use symbolic links to save disk space
+### Using Symlinks: Full Archive + Refined Set Without Duplication
+
+One of the most powerful ways to use Retro-Refiner is with symbolic links (`--link`). This lets you maintain **both** a complete ROM archive and a curated playable set without duplicating any files.
+
+**Why this matters:**
+
+| Approach | Full Set | Refined Set | Total Disk Space |
+|----------|----------|-------------|------------------|
+| Copy files | 50 GB | 15 GB | **65 GB** |
+| Symlinks | 50 GB | ~1 MB | **~50 GB** |
+
+**Benefits of keeping a full archive:**
+
+- **Preservation** - You have every regional variant, revision, and prototype
+- **Future-proof** - If your preferences change, the originals are there
+- **Verification** - Can re-verify against DAT files anytime
+- **Completionist** - Some people just want the complete set archived
+
+**Benefits of a refined symlink set:**
+
+- **Clean library** - Only the best version of each game appears in your emulator
+- **No wasted space** - Symlinks are just pointers (~100 bytes each)
+- **Instant updates** - Re-run Retro-Refiner to update your refined set
+- **Multiple views** - Create different refined sets (e.g., "USA only", "Japan RPGs", "multiplayer games")
+
+**Example setup:**
 
 ```bash
-# Create symlinks instead of copying files
+# Your folder structure:
+# /Games/
+#   archive/          <- Full ROM sets (50+ GB)
+#     nes/
+#     snes/
+#     genesis/
+#   refined/          <- Symlinks to best ROMs (~1 MB)
+#     nes/
+#     snes/
+#     genesis/
+
+# Create the refined symlink set
+python retro-refiner.py \
+  -s /Games/archive \
+  -d /Games/refined \
+  --link \
+  --commit
+
+# Point your emulator at /Games/refined - clean and curated!
+# Your full archive at /Games/archive stays untouched.
+```
+
+**Create multiple "views" of the same archive:**
+
+```bash
+# USA-only collection for your main setup
+python retro-refiner.py \
+  -s /Games/archive \
+  -d /Games/usa-only \
+  --region-priority "USA" \
+  --link \
+  --commit
+
+# Japan RPGs for a specific project
+python retro-refiner.py \
+  -s /Games/archive/snes \
+  -d /Games/japan-rpgs \
+  --region-priority "Japan,USA" \
+  --include "*Fantasy*" --include "*Quest*" --include "*Saga*" \
+  --link \
+  --commit
+
+# Kid-friendly collection
+python retro-refiner.py \
+  -s /Games/archive \
+  -d /Games/kids \
+  --include "*Mario*" --include "*Kirby*" --include "*Yoshi*" --include "*Pokemon*" \
+  --link \
+  --commit
+```
+
+**Hard links vs symbolic links:**
+
+```bash
+# Symbolic links (--link)
+# - Work across filesystems
+# - Show as shortcuts in file browsers
+# - Break if you move the source files
 python retro-refiner.py -s /path/to/roms --link --commit
 
-# Use hard links (same filesystem only, but saves space)
+# Hard links (--hardlink)
+# - Must be on the same filesystem
+# - Appear as regular files
+# - Survive if "original" is moved/deleted (both are equal references)
+# - Some backup tools handle them better
 python retro-refiner.py -s /path/to/roms --hardlink --commit
 ```
+
+**Tip:** After creating a symlink set, you can safely delete and recreate it anytime. Your archive is the source of truth - the refined set is just a curated view into it.
 
 ### Specify a custom destination
 
