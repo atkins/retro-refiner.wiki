@@ -186,7 +186,6 @@ retroarch_playlists: /path/to/retroarch/playlists
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `cache_dir` | string | `<source>/cache/` | Download cache |
-| `yes` | bool | false | Skip confirmation |
 
 ### MAME Options
 

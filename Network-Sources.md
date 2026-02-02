@@ -32,13 +32,6 @@ python retro-refiner.py -s https://myserver.com/roms/
 python retro-refiner.py -s https://myserver.com/roms/ --commit
 ```
 
-### Skip Confirmation
-
-```bash
-# Don't ask for confirmation before downloading
-python retro-refiner.py -s https://myserver.com/roms/ --yes --commit
-```
-
 ## Supported Page Formats
 
 Retro-Refiner can parse various HTML page formats:
@@ -168,9 +161,9 @@ python retro-refiner.py -s https://server.com/roms/ --region-priority "USA" --co
 
 This saves significant bandwidth compared to downloading everything first.
 
-## Confirmation Prompt
+## Download Summary
 
-Before downloading, Retro-Refiner shows a summary:
+When using `--commit` with network sources, Retro-Refiner shows a summary before downloading:
 
 ```
 === Network Download Summary ===
@@ -183,13 +176,7 @@ Sources:
   - https://server.com/roms/
 
 Destination: /home/user/roms_refined/
-
-Proceed with download? [y/N]
-```
-
-Skip with `--yes`:
-```bash
-python retro-refiner.py -s https://server.com/roms/ --yes --commit
+Cache directory: /home/user/roms_refined/cache/
 ```
 
 ## Verification

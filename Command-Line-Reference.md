@@ -74,13 +74,6 @@ Show detailed output including filtering decisions and selection reasoning.
 python retro-refiner.py -s /roms --verbose
 ```
 
-### `--yes`
-Skip confirmation prompt for network downloads. Only applies with `--commit`.
-
-```bash
-python retro-refiner.py -s https://server.com/roms/ --yes --commit
-```
-
 ### `--config PATH`
 Use specified configuration file.
 
@@ -366,7 +359,7 @@ python retro-refiner.py -s /roms --no-verify --no-dat --commit
 
 ### Network source
 ```bash
-python retro-refiner.py -s https://server.com/roms/ --yes --commit
+python retro-refiner.py -s https://server.com/roms/ --commit
 ```
 
 ### Specific games

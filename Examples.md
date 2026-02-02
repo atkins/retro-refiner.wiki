@@ -14,7 +14,7 @@ Grab a refined ROM set from Myrient in one command. Combines the full No-Intro s
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Advance%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### NES
@@ -23,7 +23,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### SNES
@@ -32,7 +32,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### Game Boy
@@ -41,7 +41,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### Game Boy Color
@@ -50,7 +50,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Color%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### Nintendo DS
@@ -59,7 +59,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20DS%20(Decrypted)/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20DS%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### Sega Genesis / Mega Drive
@@ -68,7 +68,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20-%20Genesis%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 ### PlayStation
@@ -77,7 +77,7 @@ python retro-refiner.py \
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Sony%20-%20PlayStation%20%5BT-En%5D%20Collection/" \
-  --yes --commit
+  --commit
 ```
 
 > **Tip:** Remove `--commit` to preview what will be selected without downloading anything.
@@ -271,13 +271,6 @@ python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sega%20-%20Sa
 python retro-refiner.py -s "https://myrient.erista.me/files/Redump/NEC%20-%20PC%20Engine%20CD%20-%20TurboGrafx-CD/" --commit
 ```
 
-### Skip confirmation prompt for automated scripts
-
-```bash
-# Use --yes to skip the download confirmation
-python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" --yes --commit
-```
-
 ---
 
 ## Fetching from Archive.org
@@ -291,7 +284,7 @@ python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20
 python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --commit
 
 # With confirmation skip for scripting
-python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --yes --commit
+python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --commit
 ```
 
 > **Note:** Archive.org URLs vary by collection. Browse to find the download directory URL ending in `/`.
@@ -436,7 +429,6 @@ python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
   -d /Volumes/Handheld/roms \
   --playlists \
-  --yes \
   --commit
 ```
 
@@ -526,7 +518,6 @@ python retro-refiner.py --config /path/to/my-config.yaml --commit
 | Custom destination | `python retro-refiner.py -s SOURCE -d DEST --commit` |
 | Specific systems | `python retro-refiner.py -s SOURCE --systems nes snes --commit` |
 | Filter by name | `python retro-refiner.py -s SOURCE --include "*Mario*" --commit` |
-| Skip confirmation | `python retro-refiner.py -s URL --yes --commit` |
 | Generate playlists | `python retro-refiner.py -s SOURCE --playlists --commit` |
 | Verbose output | `python retro-refiner.py -s SOURCE -v` |
 
