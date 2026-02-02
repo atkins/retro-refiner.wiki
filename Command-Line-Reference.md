@@ -194,11 +194,11 @@ Exclude ROMs matching glob patterns. Applied after include filter.
 python retro-refiner.py --exclude "*Beta*" --exclude "*Demo*"
 ```
 
-### `--include-protos`
-Include prototype ROMs (normally excluded).
+### `--exclude-protos`
+Exclude prototype ROMs (included by default).
 
 ```bash
-python retro-refiner.py --include-protos
+python retro-refiner.py --exclude-protos
 ```
 
 ### `--include-betas`

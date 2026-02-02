@@ -89,7 +89,7 @@ exclude:
   - "*Demo*"
 
 # Include special categories
-include_protos: false
+exclude_protos: false
 include_betas: false
 include_unlicensed: false
 
@@ -174,7 +174,7 @@ retroarch_playlists: /path/to/retroarch/playlists
 |--------|------|---------|-------------|
 | `include` | list | none | Include patterns (glob) |
 | `exclude` | list | none | Exclude patterns (glob) |
-| `include_protos` | bool | false | Include prototypes |
+| `exclude_protos` | bool | false | Exclude prototypes (included by default) |
 | `include_betas` | bool | false | Include betas |
 | `include_unlicensed` | bool | false | Include unlicensed |
 | `year_from` | int | none | Minimum year |
@@ -238,14 +238,12 @@ no_dat: true
 ```yaml
 region_priority: "Japan,USA,World"
 keep_regions: "Japan,USA"
-include_protos: true
 ```
 
 ### Retro Gaming (Pre-2000)
 
 ```yaml
 year_to: 1999
-include_protos: true
 playlists: true
 ```
 

@@ -89,12 +89,12 @@ python retro-refiner.py --keep-regions "USA,Japan"
 
 This keeps one ROM per listed region/language instead of just one total.
 
-### Why are prototypes excluded?
+### Why are prototypes included?
 
-Prototypes are excluded by default because they're usually incomplete or buggy. Include them with:
+Prototypes are included by default because they often represent unique or unreleased content that collectors value. Exclude them with:
 
 ```bash
-python retro-refiner.py --include-protos
+python retro-refiner.py --exclude-protos
 ```
 
 ### How do I include only specific games?

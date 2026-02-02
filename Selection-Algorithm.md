@@ -141,11 +141,11 @@ ROMs are filtered based on category and settings:
 - Hacks (except pure translations)
 
 ### Excluded by Default
-- Prototypes (`--include-protos` to include)
 - Unlicensed ROMs (`--include-unlicensed` to include)
 
-### Never Excluded
+### Included by Default
 - Official releases
+- Prototypes (`--exclude-protos` to exclude)
 - Fan translations `[T-En]`
 - Japan-only games (when no English exists)
 
