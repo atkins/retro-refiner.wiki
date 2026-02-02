@@ -1,12 +1,5 @@
 # Retro-Refiner Wiki
 
-```
-   ___  ___ _____  ___  ___        ___  ___ ___ ___ _  _ ___ ___
-  | _ \| __|_   _|| _ \/ _ \  ___ | _ \| __| __|_ _| \| | __| _ \
-  |   /| _|  | |  |   / (_) ||___||   /| _|| _| | || .` | _||   /
-  |_|_\|___| |_|  |_|_\\___/      |_|_\|___|_| |___|_|\_|___|_|_\
-```
-
 **Distill your ROM collection down to the essentials.**
 
 Retro-Refiner is a portable Python script that simplifies the generation of RetroArch-friendly ROM sets. Point it at large ROM archives—local or network—and it automatically selects the best English version of each game, filtering out the clutter.
