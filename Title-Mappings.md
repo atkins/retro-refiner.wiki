@@ -257,20 +257,126 @@ Note: Japanese and US numbering differs for classic titles.
 | Bonks Adventure | Bonks Adventure |
 | PC Genjin | Bonk |
 
-## Adding New Mappings
+## Mapping File Structure
 
-To add a new mapping, edit the `normalize_title()` function in `retro-refiner.py`:
+Title mappings are stored in `title_mappings.json`, organized by category:
 
-```python
-title_mappings = {
-    'japanese normalized title': 'english normalized title',
-    # Example:
-    'bokujou monogatari': 'harvest moon',
+```json
+{
+  "_meta": {
+    "description": "Title mappings for regional game name normalization",
+    "updated": "2025-02-02"
+  },
+  "pokemon": {
+    "pocket monsters aka": "pokemon red version",
+    "pocket monsters ao": "pokemon blue version"
+  },
+  "mega_man": {
+    "rockman": "mega man",
+    "rockman 2 dr wily no nazo": "mega man 2"
+  }
 }
 ```
 
 **Notes:**
-- Titles should be lowercase
-- Punctuation is already removed during normalization
-- Roman numerals are converted to Arabic numbers
+- Keys starting with `_` are metadata (ignored during loading)
+- Titles should be lowercase with punctuation removed
+- Roman numerals are converted to Arabic numbers (III → 3)
 - Test with `--verbose` to verify mappings work
+
+## Adding New Mappings Manually
+
+Edit `title_mappings.json` directly:
+
+```json
+{
+  "your_category": {
+    "japanese normalized title": "english normalized title",
+    "bokujou monogatari": "harvest moon"
+  }
+}
+```
+
+## Automated Mapping Discovery
+
+The `update_mappings.py` tool helps discover new mappings by scanning ROM archives and DAT files.
+
+### List Available Systems
+
+```bash
+python update_mappings.py --list-systems
+```
+
+Available systems: nes, snes, n64, gb, gbc, gba, nds, genesis, sms, gg, pce, psx, ps2, saturn, segacd
+
+### Scan Myrient Archive
+
+Scan No-Intro archives for cartridge-based systems:
+
+```bash
+python update_mappings.py --scan-myrient snes --suggest
+```
+
+Scan Redump archives for disc-based systems:
+
+```bash
+python update_mappings.py --scan-myrient psx --suggest
+```
+
+### Scan Custom Archive URL
+
+```bash
+python update_mappings.py --scan-url https://example.com/roms/ --suggest
+```
+
+### Scan Local DAT Files
+
+```bash
+python update_mappings.py --scan-dats /path/to/dat/directory --suggest
+```
+
+Supports both XML and ClrMamePro DAT formats from No-Intro and Redump.
+
+### Save Suggestions to File
+
+```bash
+python update_mappings.py --scan-myrient gba --suggest --output suggestions.txt
+```
+
+### How It Works
+
+1. **Fetches ROM listings** from archives or parses local DAT files
+2. **Extracts region info** from filenames (USA, Europe, Japan, etc.)
+3. **Normalizes titles** for comparison (lowercase, no punctuation, Roman → Arabic)
+4. **Identifies regional pairs** where Japan and USA/Europe versions have different names
+5. **Compares against existing mappings** to find new suggestions
+6. **Outputs suggestions** in JSON-ready format
+
+### Example Output
+
+```
+Scanning: https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/
+  Found 3847 files
+
+42 suggested new mappings:
+------------------------------------------------------------
+  "bokujou monogatari": "harvest moon friends of mineral town",
+  "densetsu no stafy": "legendary starfy",
+  "rhythm tengoku": "rhythm heaven",
+```
+
+### Workflow for Updating Mappings
+
+1. Run the tool to discover suggestions:
+   ```bash
+   python update_mappings.py --scan-myrient gba --suggest
+   ```
+
+2. Review suggestions for accuracy
+
+3. Add verified mappings to `title_mappings.json` under appropriate category
+
+4. Test with retro-refiner:
+   ```bash
+   python retro-refiner.py -s /path/to/roms --verbose
+   ```
