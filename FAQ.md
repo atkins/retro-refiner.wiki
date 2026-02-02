@@ -1,0 +1,240 @@
+# Frequently Asked Questions
+
+## General
+
+### What is Retro-Refiner?
+
+Retro-Refiner is a Python script that filters ROM collections to select the best version of each game. It's designed to help you create clean, organized ROM sets for RetroArch and other emulators.
+
+### What does "1G1R" mean?
+
+1G1R stands for "One Game, One ROM" - a philosophy where you keep only one version of each game instead of multiple regional variants. This reduces collection size while maintaining playability.
+
+### Is Retro-Refiner legal?
+
+Retro-Refiner is a file management utility - it doesn't download, distribute, or include any copyrighted content. It simply organizes files you already have. Users are responsible for ensuring they have legal rights to their files.
+
+### What systems are supported?
+
+144 systems including Nintendo (NES through Switch), Sega (SG-1000 through Dreamcast), Sony (PlayStation 1-3, PSP, Vita), Atari, NEC, SNK, various computers, and arcade (MAME, FBNeo). See [[Supported Systems]] for the full list.
+
+## Usage
+
+### Why aren't my files being copied?
+
+By default, Retro-Refiner runs in **dry run mode** - it shows what would happen without actually doing it. Add `--commit` to actually copy files:
+
+```bash
+python retro-refiner.py -s /roms --commit
+```
+
+### How do I process only specific systems?
+
+Use the `--systems` flag:
+
+```bash
+python retro-refiner.py --systems nes snes genesis gba
+```
+
+### How do I see what's being filtered out?
+
+Use `--verbose` for detailed output:
+
+```bash
+python retro-refiner.py -s /roms --verbose
+```
+
+Also check `_selection_log.txt` in each system folder after processing.
+
+### Can I use multiple ROM sources?
+
+Yes, use `-s` multiple times:
+
+```bash
+python retro-refiner.py -s /local/roms -s /external/roms -s https://server.com/roms/
+```
+
+### How do I prioritize one source over another?
+
+Use `--prefer-source`:
+
+```bash
+python retro-refiner.py -s /verified -s /other --prefer-source /verified
+```
+
+## Selection
+
+### Why is the Japan version being selected?
+
+The Japan version is selected when:
+1. No USA/World/Europe version exists
+2. The game is Japan-exclusive
+3. Title mapping is missing (see [[Title Mappings]])
+
+### Why is a translation being selected over the official release?
+
+This shouldn't happen by default. Translations are deprioritized compared to official releases. If you're seeing this:
+1. Check the title mapping
+2. Verify the official release exists in your source
+3. Report as a bug
+
+### How do I keep multiple regional versions?
+
+Use `--keep-regions`:
+
+```bash
+python retro-refiner.py --keep-regions "USA,Japan"
+```
+
+This keeps one ROM per listed region instead of just one total.
+
+### Why are prototypes excluded?
+
+Prototypes are excluded by default because they're usually incomplete or buggy. Include them with:
+
+```bash
+python retro-refiner.py --include-protos
+```
+
+### How do I include only specific games?
+
+Use `--include` with glob patterns:
+
+```bash
+python retro-refiner.py --include "*Mario*" --include "*Zelda*"
+```
+
+## Technical
+
+### Do I need to verify ROMs against DAT files?
+
+Not required, but recommended. Verification confirms your ROMs are known good dumps. Skip with `--no-verify` for faster processing.
+
+### What's the difference between `--no-verify` and `--no-dat`?
+
+- `--no-verify`: Skip CRC checksum verification (faster, still uses DAT for metadata)
+- `--no-dat`: Skip DAT entirely, use filename parsing only (fastest, less accurate)
+
+### What file formats are supported?
+
+Most common ROM formats:
+- Compressed: `.zip`, `.7z` (read-only)
+- Cartridge: `.nes`, `.sfc`, `.gb`, `.gba`, `.md`, etc.
+- Disc: `.iso`, `.cue`, `.chd`, `.pbp`
+
+See [[Supported Systems]] for all extensions.
+
+### Can I use hard links instead of copying?
+
+Yes, use `--hardlink`:
+
+```bash
+python retro-refiner.py --hardlink --commit
+```
+
+Note: Files must be on the same filesystem.
+
+### Does it modify my original files?
+
+**No**, unless you use `--move`. By default, files are copied to a new destination. Your source remains unchanged.
+
+## Network Sources
+
+### Can I download from any website?
+
+Retro-Refiner can scan HTML pages with directory listings or download links. It works with:
+- Apache/nginx autoindex
+- Custom HTML pages
+- Various link formats
+
+It does NOT work with:
+- Password-protected sites
+- JavaScript-only sites
+- Sites requiring authentication
+
+### Are downloads cached?
+
+Yes. Downloaded files are cached in `<source>/cache/` by default. Use `--cache-dir` for a custom location.
+
+### Why is verification disabled for network sources?
+
+Verification requires calculating checksums, which can only happen after downloading. To filter before downloading, verification is skipped for network sources.
+
+## MAME/Arcade
+
+### Why are so many MAME games filtered out?
+
+MAME includes many non-playable or niche games:
+- Gambling/casino machines
+- Mahjong (complex Japan-only rules)
+- Quiz games (Japanese trivia)
+- Mechanical/medal games
+
+Retro-Refiner filters to playable arcade games.
+
+### How do I include adult/mature games?
+
+They're included by default. To exclude:
+
+```bash
+python retro-refiner.py --systems mame --no-adult
+```
+
+### What about CHD files?
+
+CHD files are handled automatically - they're copied alongside their ROM files. Skip with `--no-chd` to save space (games requiring CHDs won't work).
+
+## Output
+
+### Where do refined ROMs go?
+
+By default: `<source>_refined/` in the parent directory of your source.
+
+Custom location:
+```bash
+python retro-refiner.py -s /roms -d /output
+```
+
+### Can I generate playlists?
+
+Yes:
+```bash
+python retro-refiner.py --playlists --commit           # M3U playlists
+python retro-refiner.py --gamelist --commit            # EmulationStation XML
+python retro-refiner.py --retroarch-playlists /path    # RetroArch .lpl
+```
+
+### What's in the selection log?
+
+`_selection_log.txt` contains:
+- Total ROMs scanned
+- Games identified
+- ROMs selected (with metadata)
+- ROMs filtered out and why
+
+## Problems
+
+### It's too slow
+
+Speed up with:
+```bash
+python retro-refiner.py --no-verify --no-dat
+```
+
+Or process one system at a time.
+
+### I'm getting wrong results
+
+1. Use `--verbose` to see selection reasoning
+2. Check `_selection_log.txt`
+3. Verify title mappings are correct
+4. Report as bug if needed
+
+### Where do I report bugs?
+
+https://github.com/atkins/retro-refiner/issues
+
+Include:
+- Command used
+- Error message or unexpected behavior
+- Verbose output if relevant
