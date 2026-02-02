@@ -2,6 +2,88 @@
 
 This page provides practical examples for common Retro-Refiner use cases.
 
+---
+
+## TL;DR - One Command ROM Sets
+
+Grab a refined ROM set from Myrient in one command. Combines the full No-Intro set with fan translations, picks the best English version of each game, and downloads only what you need.
+
+### Game Boy Advance
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Advance%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### NES
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### SNES
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### Game Boy
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### Game Boy Color
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Color%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### Nintendo DS
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20DS%20(Decrypted)/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20DS%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### Sega Genesis / Mega Drive
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20-%20Genesis%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+### PlayStation
+
+```bash
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Sony%20-%20PlayStation%20%5BT-En%5D%20Collection/" \
+  --yes --commit
+```
+
+> **Tip:** Remove `--commit` to preview what will be selected without downloading anything.
+
+---
+
 ## Table of Contents
 
 - [Local ROM Collections](#local-rom-collections)
