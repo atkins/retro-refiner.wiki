@@ -98,13 +98,6 @@ year_from: 1985
 year_to: 1999
 
 # -----------------------------------------------------------------------------
-# Selection Mode
-# -----------------------------------------------------------------------------
-
-# Strict 1G1R: exactly one ROM per game
-1g1r: false
-
-# -----------------------------------------------------------------------------
 # DAT Options
 # -----------------------------------------------------------------------------
 
@@ -179,7 +172,6 @@ retroarch_playlists: /path/to/retroarch/playlists
 | `include_unlicensed` | bool | false | Include unlicensed |
 | `year_from` | int | none | Minimum year |
 | `year_to` | int | none | Maximum year |
-| `1g1r` | bool | false | Strict one ROM per game |
 
 ### DAT Options
 
@@ -228,7 +220,6 @@ python retro-refiner.py --config myconfig.yaml --region-priority "Europe,USA,Jap
 
 ```yaml
 region_priority: "USA,World,Europe"
-1g1r: true
 no_verify: true
 no_dat: true
 ```
@@ -251,7 +242,6 @@ playlists: true
 
 ```yaml
 link: true
-1g1r: true
 ```
 
 ### Nintendo Fan Collection

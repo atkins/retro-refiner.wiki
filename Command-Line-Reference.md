@@ -229,13 +229,6 @@ Include only ROMs up to this year.
 python retro-refiner.py --year-to 1999
 ```
 
-### `--1g1r`
-Strict 1G1R mode: exactly one ROM per game, no exceptions. Without this, translations may be included alongside official releases.
-
-```bash
-python retro-refiner.py --1g1r
-```
-
 ---
 
 ## Multi-Source Options
@@ -388,7 +381,7 @@ python retro-refiner.py -s /roms --year-to 1999 --playlists --commit
 
 ### Space-saving
 ```bash
-python retro-refiner.py -s /roms --link --1g1r --commit
+python retro-refiner.py -s /roms --link --commit
 ```
 
 ---

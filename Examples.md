@@ -340,13 +340,6 @@ python retro-refiner.py -s /path/to/roms --playlists --gamelist --commit
 python retro-refiner.py -s /path/to/roms/nes --flat --commit
 ```
 
-### Strict 1G1R mode
-
-```bash
-# Exactly one ROM per game, no exceptions
-python retro-refiner.py -s /path/to/roms --1g1r --commit
-```
-
 ---
 
 ## Advanced Examples

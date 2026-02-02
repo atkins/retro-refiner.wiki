@@ -234,8 +234,6 @@ By default, if a Japan-only game has an English translation, the translation is 
   - Fire Emblem - Thracia 776 (Japan) [T-En].zip    → Score: 75 ✓ SELECTED
 ```
 
-With `--1g1r`, only one ROM is selected regardless.
-
 ## Special Cases
 
 ### Japan-Only Games
