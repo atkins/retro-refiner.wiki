@@ -38,7 +38,7 @@ Inspired by the [1G1R (One Game, One ROM)](https://wiki.recalbox.com/en/tutorial
 |---------|-------------|
 | **144 Systems** | Nintendo, Sega, Sony, Atari, NEC, SNK, computers, arcade |
 | **Network Support** | Fetch ROMs directly from HTTP/HTTPS servers |
-| **Smart Selection** | One ROM per game, English priority |
+| **Smart Selection** | One ROM per game, customizable language priority |
 | **DAT Verification** | Validate against No-Intro checksums |
 | **Safe by Default** | Dry run mode prevents accidental changes |
 | **Flexible Output** | Copy, move, symlink, or hardlink |
@@ -47,7 +47,7 @@ Inspired by the [1G1R (One Game, One ROM)](https://wiki.recalbox.com/en/tutorial
 
 1. **Scans** your ROM collection (local or network)
 2. **Groups** regional variants of the same game
-3. **Selects** the best version (USA > World > Europe > translations > Japan)
+3. **Selects** the best version based on language priority (default: English first)
 4. **Filters** out betas, demos, re-releases, compilations
 5. **Copies** selected ROMs to a clean destination
 

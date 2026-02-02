@@ -153,23 +153,25 @@ ROMs are filtered based on category and settings:
 
 Each ROM receives a score based on multiple factors:
 
-### Region Score (highest weight)
+### Language Score via Region (highest weight)
 
-Default priority: USA > World > Europe > Australia > Japan
+Language is determined by region: USA/Europe = English, Japan = Japanese, etc.
 
-| Region | Default Score |
-|--------|---------------|
-| USA | 100 |
-| World | 90 |
-| Europe | 80 |
-| Australia | 70 |
-| Japan | 60 |
-| Other | 50 |
+Default priority: USA > World > Europe > Australia > Japan (English first)
 
-Custom priority via `--region-priority`:
+| Region | Language | Default Score |
+|--------|----------|---------------|
+| USA | English | 100 |
+| World | Multi/English | 90 |
+| Europe | English | 80 |
+| Australia | English | 70 |
+| Japan | Japanese | 60 |
+| Other | Various | 50 |
+
+Set language priority via `--region-priority`:
 ```bash
 --region-priority "Japan,USA,Europe"
-# Japan=100, USA=90, Europe=80
+# Japanese first: Japan=100, USA=90, Europe=80
 ```
 
 ### Language Score

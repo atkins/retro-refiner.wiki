@@ -52,13 +52,14 @@ systems:
   - gba
 
 # -----------------------------------------------------------------------------
-# Region Handling
+# Language Priority
 # -----------------------------------------------------------------------------
 
-# Region priority order (first = highest priority)
+# Set language priority via region order (first = highest priority)
+# Regions correspond to languages: USA/Europe = English, Japan = Japanese, etc.
 region_priority: "USA,World,Europe,Australia,Japan"
 
-# Keep multiple regional versions
+# Keep multiple language versions
 keep_regions: "USA,Japan"
 
 # -----------------------------------------------------------------------------
@@ -151,12 +152,12 @@ retroarch_playlists: /path/to/retroarch/playlists
 |--------|------|-------------|
 | `systems` | list | Systems to process (default: all) |
 
-### Region Handling
+### Language Priority
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `region_priority` | string | "USA,World,Europe,..." | Priority order |
-| `keep_regions` | string | none | Keep multiple versions |
+| `region_priority` | string | "USA,World,Europe,..." | Set language priority via region order |
+| `keep_regions` | string | none | Keep multiple language versions |
 
 ### File Operations
 

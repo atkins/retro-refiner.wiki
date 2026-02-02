@@ -78,15 +78,16 @@ This shouldn't happen by default. Translations are deprioritized compared to off
 2. Verify the official release exists in your source
 3. Report as a bug
 
-### How do I keep multiple regional versions?
+### How do I keep multiple language versions?
 
-Use `--keep-regions`:
+Use `--keep-regions` (regions correspond to languages):
 
 ```bash
+# Keep both English (USA) and Japanese versions
 python retro-refiner.py --keep-regions "USA,Japan"
 ```
 
-This keeps one ROM per listed region instead of just one total.
+This keeps one ROM per listed region/language instead of just one total.
 
 ### Why are prototypes excluded?
 

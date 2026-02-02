@@ -143,26 +143,28 @@ output/
 
 ---
 
-## Region Options
+## Language Priority Options
+
+Language is determined by region: USA/Europe = English, Japan = Japanese, etc.
 
 ### `--region-priority REGIONS`
-Comma-separated list of regions in priority order.
+Set language priority via region order. Comma-separated list.
 
 ```bash
-# Europe first
-python retro-refiner.py --region-priority "Europe,USA,World,Japan"
+# English first (default behavior)
+python retro-refiner.py --region-priority "USA,Europe,World,Japan"
 
-# Japan first (for collectors)
+# Japanese first (for collectors/language learners)
 python retro-refiner.py --region-priority "Japan,USA,World,Europe"
 ```
 
 **Default:** `USA,World,Europe,Australia,England,Spain,France,Germany,Italy,Netherlands,Sweden,Asia,Japan,Korea,China,Taiwan,Brazil`
 
 ### `--keep-regions REGIONS`
-Keep one ROM per listed region instead of just the best. Comma-separated.
+Keep multiple language versions (one ROM per listed region). Comma-separated.
 
 ```bash
-# Keep both USA and Japan versions
+# Keep both English (USA) and Japanese versions
 python retro-refiner.py --keep-regions "USA,Japan"
 ```
 
