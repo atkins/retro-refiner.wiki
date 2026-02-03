@@ -22,7 +22,7 @@ python retro-refiner.py \
 ```bash
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Famicom%20%5BT-En%5D%20Collection/" \
   --commit
 ```
 
@@ -31,7 +31,7 @@ python retro-refiner.py \
 ```bash
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System%20%5BT-En%5D%20Collection/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Famicom%20%5BT-En%5D%20Collection/" \
   --commit
 ```
 
@@ -67,7 +67,7 @@ python retro-refiner.py \
 ```bash
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20-%20Genesis%20%5BT-En%5D%20Collection/" \
+  -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20%5BT-En%5D%20Collection/" \
   --commit
 ```
 

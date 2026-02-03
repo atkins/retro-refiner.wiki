@@ -1,8 +1,8 @@
 # Retro-Refiner Wiki
 
-**Distill your ROM collection down to the essentials.**
+**Refine your ROM collection down to the essentials.**
 
-Retro-Refiner is a portable Python script that simplifies the generation of RetroArch-friendly ROM sets. Point it at large ROM archives—local or network—and it automatically selects the best English version of each game, filtering out the clutter.
+Retro-Refiner is a portable Python script that simplifies the generation of RetroArch-friendly ROM sets. Point it at large ROM archives—local or network—and it automatically selects the best version of each game based on your language preferences, filtering out the clutter. Works on Windows, macOS, and Linux.
 
 ## Quick Navigation
 
@@ -30,7 +30,7 @@ Retro-Refiner is a portable Python script that simplifies the generation of Retr
 
 ## Overview
 
-Inspired by the [1G1R (One Game, One ROM)](https://wiki.recalbox.com/en/tutorials/utilities/rom-management/1g1r) philosophy, Retro-Refiner automatically selects the single best version of each game—no duplicates, no clutter, just the ROMs you actually want to play.
+Inspired by the [1G1R (One Game, One ROM)](https://unexpectedpanda.github.io/retool/retool-1g1r/) philosophy, Retro-Refiner automatically selects the single best version of each game—no duplicates, no clutter, just the ROMs you actually want to play.
 
 ### Key Features
 

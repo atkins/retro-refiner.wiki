@@ -52,7 +52,6 @@ Super Mario Bros. (USA) (Rev 1).zip
 |-------|---------|-------------|
 | `base_title` | Super Mario Bros. | Game name without tags |
 | `regions` | ['USA'] | Geographic regions |
-| `languages` | ['En'] | Language codes |
 | `revision` | 1 | Version number |
 | `is_beta` | false | Beta release flag |
 | `is_demo` | false | Demo/sample flag |

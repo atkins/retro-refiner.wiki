@@ -64,14 +64,18 @@ Common issues and solutions when using Retro-Refiner.
 
 **Cause:** Regional variants not being grouped together.
 
-**Solution:** Add a title mapping in `normalize_title()`:
-```python
-title_mappings = {
-    'japanese title normalized': 'english title normalized',
+**Solution:** Add a title mapping to `title_mappings.json`:
+```json
+{
+  "your_category": {
+    "japanese title normalized": "english title normalized"
+  }
 }
 ```
 
 **Debug:** Use `--verbose` to see title normalization.
+
+See [[Title Mappings]] for details on the mapping file format.
 
 ### Wrong version selected
 

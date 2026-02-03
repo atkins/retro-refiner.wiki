@@ -266,6 +266,55 @@ python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/rom-cache 
 
 Subsequent runs reuse cached files.
 
+## Download Performance
+
+### Download Tools
+
+Retro-Refiner auto-detects the best available download tool:
+
+| Tool | Priority | Features |
+|------|----------|----------|
+| aria2c | Best | Parallel downloads + multiple connections per file |
+| curl | Good | Parallel downloads |
+| Python urllib | Fallback | Sequential downloads (slowest) |
+
+Install aria2c for best performance:
+```bash
+# macOS
+brew install aria2
+
+# Linux (Debian/Ubuntu)
+apt install aria2
+
+# Linux (Fedora)
+dnf install aria2
+```
+
+### Parallel Downloads
+
+Control concurrency with `--parallel`:
+
+```bash
+# 8 simultaneous downloads
+python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
+
+# Single file at a time (slower but gentler on server)
+python retro-refiner.py -s https://server.com/roms/ --parallel 1 --commit
+```
+
+**Default:** 4 parallel downloads
+
+With aria2c, the parallel value also sets connections per file, which speeds up large file downloads.
+
+### Live Progress Display
+
+During downloads, a live progress display shows:
+- Overall progress bar with file count
+- Download tool in use
+- Active and queued downloads
+- Current speed and ETA
+- Press `i` for detailed per-file view
+
 ## Security Considerations
 
 - Only use trusted sources

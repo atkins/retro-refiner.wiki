@@ -110,7 +110,7 @@ dat_dir: /path/to/dat_files
 # -----------------------------------------------------------------------------
 
 cache_dir: /path/to/cache
-yes: false          # Skip download confirmation
+parallel: 4         # Number of parallel downloads
 
 # -----------------------------------------------------------------------------
 # MAME/Arcade Options
@@ -186,6 +186,7 @@ retroarch_playlists: /path/to/retroarch/playlists
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
 | `cache_dir` | string | `<source>/cache/` | Download cache |
+| `parallel` | int | 4 | Number of parallel downloads |
 
 ### MAME Options
 

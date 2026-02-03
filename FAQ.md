@@ -141,6 +141,26 @@ Note: Files must be on the same filesystem.
 
 ## Network Sources
 
+### How do I speed up downloads?
+
+Install aria2c for significantly faster downloads:
+
+```bash
+# macOS
+brew install aria2
+
+# Linux
+apt install aria2
+```
+
+Then use `--parallel` to control concurrency:
+
+```bash
+python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
+```
+
+With aria2c, downloads use multiple connections per file, which dramatically speeds up large files.
+
 ### Can I download from any website?
 
 Retro-Refiner can scan HTML pages with directory listings or download links. It works with:

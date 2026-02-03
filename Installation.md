@@ -21,12 +21,7 @@ Retro-Refiner is portable and works on:
    curl -O https://raw.githubusercontent.com/atkins/retro-refiner/master/retro-refiner.py
    ```
 
-2. (Optional) Install progress bar support:
-   ```bash
-   pip install tqdm
-   ```
-
-3. Run:
+2. Run:
    ```bash
    python retro-refiner.py --help
    ```
@@ -36,7 +31,6 @@ Retro-Refiner is portable and works on:
 ```bash
 git clone https://github.com/atkins/retro-refiner.git
 cd retro-refiner
-pip install tqdm  # optional
 python retro-refiner.py --help
 ```
 
@@ -48,22 +42,20 @@ python -c "import urllib.request; urllib.request.urlretrieve('https://raw.github
 
 ## Dependencies
 
+Retro-Refiner has **no external dependencies**—everything is built using Python standard library.
+
 ### Required
 | Dependency | Purpose | Included |
 |------------|---------|----------|
 | Python 3.10+ | Runtime | No (install separately) |
-| `argparse` | CLI parsing | Yes (stdlib) |
-| `hashlib` | CRC32 checksums | Yes (stdlib) |
-| `urllib` | Network requests | Yes (stdlib) |
-| `zipfile` | ZIP file handling | Yes (stdlib) |
-| `re` | Regex pattern matching | Yes (stdlib) |
 
-### Optional
-| Dependency | Purpose | Install |
-|------------|---------|---------|
-| `tqdm` | Progress bars | `pip install tqdm` |
+### Optional (for faster downloads)
+| Tool | Purpose | Install |
+|------|---------|---------|
+| `aria2c` | Parallel downloads with multi-connection | `brew install aria2` (macOS) / `apt install aria2` (Linux) |
+| `curl` | Parallel downloads | Usually pre-installed |
 
-Without `tqdm`, the script works normally but shows text-based progress instead of visual progress bars.
+Without these, the script uses Python's built-in urllib (slower but works everywhere).
 
 ## Verifying Installation
 
@@ -77,7 +69,7 @@ Expected output:
 ```
 usage: retro-refiner.py [-h] [-s SOURCE] [-d DEST] ...
 
-Retro-Refiner: Distill your ROM collection down to the essentials.
+Retro-Refiner - Refine your ROM collection down to the essentials
 ...
 ```
 
@@ -103,7 +95,8 @@ Re-download the latest `retro-refiner.py` file.
 
 ### macOS
 
-- Use `python3` command (macOS ships with Python 2 as `python`)
+- Use `python3` command (or `python` if Python 3 is your default)
+- Install Python via Homebrew if needed: `brew install python`
 - Symbolic links work without special permissions
 - Example: `python3 retro-refiner.py -s ~/Roms`
 
@@ -119,11 +112,6 @@ Re-download the latest `retro-refiner.py` file.
 - Windows: Install Python from [python.org](https://python.org) and check "Add to PATH"
 - macOS: Use `python3` instead, or install via Homebrew: `brew install python`
 - Linux: Install via package manager: `apt install python3` or `dnf install python3`
-
-### "ModuleNotFoundError: No module named 'tqdm'"
-Progress bars are optional. Either:
-1. Install tqdm: `pip install tqdm`
-2. Or ignore - the script works without it
 
 ### "Permission denied" when creating symlinks (Windows)
 Either:

@@ -253,6 +253,18 @@ python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/cache
 
 **Default:** `<source>/cache/`
 
+### `-p, --parallel N`
+Number of parallel downloads (default: 4). Also sets connections per file when using aria2c.
+
+```bash
+# 8 parallel downloads
+python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
+```
+
+**Default:** 4
+
+**Note:** For best performance, install aria2c (`brew install aria2` on macOS, `apt install aria2` on Linux).
+
 ---
 
 ## DAT Options
