@@ -1,6 +1,6 @@
-# Selection Algorithm
+# How 1G1R ROM Selection Works
 
-Understanding how Retro-Refiner selects the best ROM for each game.
+Learn how Retro-Refiner implements the 1G1R (One Game, One ROM) philosophy to select the best version of each game. Covers region priority, language detection, revision handling, and scoring algorithm.
 
 ## Overview
 

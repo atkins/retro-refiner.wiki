@@ -1,6 +1,6 @@
-# Troubleshooting
+# Troubleshooting Guide
 
-Common issues and solutions when using Retro-Refiner.
+Solutions for common Retro-Refiner issues including installation problems, ROM detection, DAT verification errors, network download failures, and file permission issues.
 
 ## Installation Issues
 

@@ -1,6 +1,6 @@
-# Network Sources
+# Download ROMs from Myrient, Archive.org & Other Sources
 
-Retro-Refiner can fetch ROMs directly from HTTP/HTTPS servers, making it easy to build curated sets from online archives.
+Retro-Refiner can fetch ROMs directly from HTTP/HTTPS servers like Myrient and Archive.org. Filter before downloading—only selected ROMs are transferred, saving bandwidth and time. Build curated No-Intro and Redump sets without downloading entire archives.
 
 ## Overview
 

@@ -1,8 +1,8 @@
-# Retro-Refiner Wiki
+# Retro-Refiner: ROM Collection Manager & 1G1R Filter Tool
 
 **Refine your ROM collection down to the essentials.**
 
-Retro-Refiner is a portable Python script that simplifies the generation of RetroArch-friendly ROM sets. Point it at large ROM archives—local or network—and it automatically selects the best version of each game based on your language preferences, filtering out the clutter. Works on Windows, macOS, and Linux.
+Retro-Refiner is a free, open-source Python tool for filtering and organizing ROM collections. It implements the 1G1R (One Game, One ROM) philosophy—automatically selecting the best version of each game from No-Intro and Redump sets. Perfect for RetroArch, MiSTer, Raspberry Pi, Batocera, RetroPie, and other emulation setups. Works on Windows, macOS, and Linux with no dependencies.
 
 ## Quick Navigation
 
@@ -69,6 +69,25 @@ Inspired by the [1G1R (One Game, One ROM)](https://unexpectedpanda.github.io/ret
 | Folder aliases | 200+ |
 | Title mappings | 315+ |
 | File extensions | 90+ |
+
+---
+
+## Use Cases
+
+- **RetroArch Setup** - Create clean ROM libraries for RetroArch with proper playlists
+- **MiSTer FPGA** - Build curated sets for MiSTer cores
+- **Raspberry Pi / RetroPie** - Optimize collections for limited storage
+- **Batocera / Lakka** - Generate organized ROM folders with gamelist.xml
+- **ROM Archiving** - Maintain verified No-Intro/Redump collections
+- **Myrient Downloads** - Filter and download directly from Myrient archives
+
+## Related Tools
+
+Retro-Refiner complements other ROM management tools:
+
+- **[Retool](https://unexpectedpanda.github.io/retool/)** - Full-featured 1G1R tool with GUI
+- **[RomVault](https://www.romvault.com/)** - DAT-based ROM manager
+- **[clrmamepro](https://mamedev.emulab.it/clrmamepro/)** - Classic ROM auditing tool
 
 ---
 

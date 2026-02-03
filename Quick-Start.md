@@ -1,6 +1,6 @@
-# Quick Start
+# Quick Start Guide: Filter Your ROM Collection in Minutes
 
-Get up and running with Retro-Refiner in minutes.
+Learn how to use Retro-Refiner to filter your ROM collection and keep only the best version of each game. This guide covers basic usage, common workflows, and tips for organizing ROMs for RetroArch and other emulators.
 
 ## TL;DR
 

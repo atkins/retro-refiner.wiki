@@ -1,6 +1,6 @@
-# DAT Files
+# No-Intro & Redump DAT File Verification
 
-Retro-Refiner uses DAT files from the No-Intro and Redump projects to verify ROMs and improve selection accuracy.
+Retro-Refiner uses DAT files from No-Intro and Redump preservation projects to verify ROM integrity via CRC32 checksums. DAT files are automatically downloaded from libretro-database for 100+ systems, ensuring your ROMs match known good dumps.
 
 ## What Are DAT Files?
 

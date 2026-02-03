@@ -1,6 +1,6 @@
-# Supported Systems
+# Supported Systems: 144 Consoles, Handhelds, Computers & Arcade
 
-Retro-Refiner supports 144 systems with 200+ folder aliases and 90+ file extensions.
+Complete list of gaming systems supported by Retro-Refiner, including Nintendo (NES, SNES, N64, GameCube, Wii, Game Boy, GBA, DS), Sega (Genesis, Saturn, Dreamcast, Game Gear), Sony (PlayStation, PS2, PSP), Atari, NEC TurboGrafx, SNK Neo Geo, classic computers, and arcade (MAME, FinalBurn Neo).
 
 Run `python retro-refiner.py --list-systems` for the most up-to-date list.
 

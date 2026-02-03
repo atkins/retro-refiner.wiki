@@ -1,6 +1,6 @@
-# MAME and Arcade
+# MAME & FinalBurn Neo Arcade ROM Filtering
 
-Retro-Refiner includes special handling for MAME and FinalBurn Neo arcade ROMs, using category-based filtering to select playable games.
+Filter MAME and FinalBurn Neo ROM sets to keep only playable arcade games. Automatically excludes gambling, mahjong, quiz games, and non-working titles. Handles CHD files, parent/clone relationships, and category-based selection using catver.ini.
 
 ## Overview
 

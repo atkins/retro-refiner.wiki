@@ -1,6 +1,6 @@
-# Title Mappings
+# Japanese to English ROM Title Mappings (315+ Games)
 
-Retro-Refiner includes 315+ title mappings to correctly group regional variants of the same game.
+Retro-Refiner includes 315+ title mappings to correctly group Japanese and English regional variants of the same game. Maps titles like Rockman→Mega Man, Pocket Monsters→Pokemon, Akumajou Dracula→Castlevania, and more.
 
 ## How Mappings Work
 

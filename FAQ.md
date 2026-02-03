@@ -1,4 +1,6 @@
-# Frequently Asked Questions
+# Frequently Asked Questions (FAQ)
+
+Common questions about Retro-Refiner, ROM filtering, 1G1R sets, No-Intro verification, and RetroArch integration.
 
 ## General
 
