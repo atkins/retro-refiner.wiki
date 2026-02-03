@@ -293,14 +293,33 @@ python retro-refiner.py -s "https://myrient.erista.me/files/Redump/NEC%20-%20PC%
 
 [Archive.org](https://archive.org/) hosts various ROM collections. Use direct links to collection folders.
 
-### Example Archive.org sources
+### Authentication Required
+
+Archive.org requires authentication to download files. Get your S3-style credentials at:
+https://archive.org/account/s3.php
+
+**Using environment variables (recommended):**
 
 ```bash
-# Generic Archive.org collection (replace with actual URL)
-python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --commit
+# Set credentials (safer - no keys in shell history)
+export IA_ACCESS_KEY=your_access_key
+export IA_SECRET_KEY=your_secret_key
 
-# With confirmation skip for scripting
+# Sega Saturn Redump collection
+python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --commit
+
+# Or any other Archive.org collection
 python retro-refiner.py -s "https://archive.org/download/your-collection-name/" --commit
+```
+
+**Using command line arguments:**
+
+```bash
+python retro-refiner.py \
+  -s "https://archive.org/download/sega_saturn/" \
+  --ia-access-key YOUR_ACCESS_KEY \
+  --ia-secret-key YOUR_SECRET_KEY \
+  --commit
 ```
 
 > **Note:** Archive.org URLs vary by collection. Browse to find the download directory URL ending in `/`.

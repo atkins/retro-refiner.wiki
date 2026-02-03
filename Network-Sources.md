@@ -315,12 +315,49 @@ During downloads, a live progress display shows:
 - Current speed and ETA
 - Press `i` for detailed per-file view
 
+## Internet Archive Authentication
+
+[Archive.org](https://archive.org/) requires authentication to download files. Use S3-style credentials.
+
+### Getting Credentials
+
+1. Log in to your Archive.org account
+2. Visit https://archive.org/account/s3.php
+3. Copy your access key and secret key
+
+### Using Environment Variables (Recommended)
+
+Safer approach—no keys visible in shell history:
+
+```bash
+export IA_ACCESS_KEY=your_access_key
+export IA_SECRET_KEY=your_secret_key
+
+# Now download from Archive.org
+python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --commit
+```
+
+### Using Command Line Arguments
+
+```bash
+python retro-refiner.py \
+  -s "https://archive.org/download/sega_saturn/" \
+  --ia-access-key YOUR_ACCESS_KEY \
+  --ia-secret-key YOUR_SECRET_KEY \
+  --commit
+```
+
+### Authentication Detection
+
+Retro-Refiner automatically detects Archive.org URLs and applies authentication headers. Authentication is only sent to `archive.org` domains—other network sources are unaffected.
+
 ## Security Considerations
 
 - Only use trusted sources
 - HTTPS is preferred over HTTP
 - Downloaded files are not executed
 - Files are stored as-is without modification
+- Archive.org credentials are only sent to archive.org domains
 
 ## Examples
 

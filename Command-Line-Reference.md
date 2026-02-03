@@ -265,6 +265,25 @@ python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
 
 **Note:** For best performance, install aria2c (`brew install aria2` on macOS, `apt install aria2` on Linux).
 
+### `--ia-access-key KEY`
+Internet Archive S3 access key for downloading from archive.org. Can also be set via `IA_ACCESS_KEY` environment variable.
+
+```bash
+python retro-refiner.py -s "https://archive.org/download/collection/" --ia-access-key YOUR_KEY --ia-secret-key YOUR_SECRET --commit
+```
+
+### `--ia-secret-key KEY`
+Internet Archive S3 secret key for downloading from archive.org. Can also be set via `IA_SECRET_KEY` environment variable.
+
+```bash
+# Using environment variables (recommended - safer)
+export IA_ACCESS_KEY=your_access_key
+export IA_SECRET_KEY=your_secret_key
+python retro-refiner.py -s "https://archive.org/download/collection/" --commit
+```
+
+Get credentials at: https://archive.org/account/s3.php
+
 ---
 
 ## DAT Options
