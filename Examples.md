@@ -1,6 +1,6 @@
-# Examples
+# Examples: Myrient Downloads, Local Filtering & More
 
-This page provides practical examples for common Retro-Refiner use cases.
+Practical examples for common Retro-Refiner use cases including downloading from Myrient, filtering local ROM collections, using symlinks, combining sources, and customizing output.
 
 ---
 
@@ -255,11 +255,27 @@ python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20
 python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" --commit
 ```
 
+### Faster Downloads
+
+For faster downloads, install aria2c and use `--parallel`:
+
+```bash
+# Install aria2c (recommended)
+brew install aria2        # macOS
+apt install aria2         # Linux
+
+# Download with 8 parallel connections
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
+  --parallel 8 \
+  --commit
+```
+
 ### Fetch CD-based systems (Redump)
 
 ```bash
-# PlayStation
-python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" --commit
+# PlayStation (large files benefit from parallel connections)
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" --parallel 4 --commit
 
 # Sega CD
 python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sega%20-%20Mega-CD%20-%20Sega%20CD/" --commit

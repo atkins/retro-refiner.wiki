@@ -9,6 +9,7 @@ Retro-Refiner is a free, open-source Python tool for filtering and organizing RO
 ### Getting Started
 - [[Installation]] - Requirements and setup
 - [[Quick Start]] - Get up and running in minutes
+- [[Examples]] - Myrient, local collections, filtering, and more
 - [[Configuration]] - Config file options
 
 ### Reference
