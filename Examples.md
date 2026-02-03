@@ -1,6 +1,6 @@
-# Examples: Myrient Downloads, Local Filtering & More
+# Examples: Myrient, Archive.org Downloads & Local Filtering
 
-Practical examples for common Retro-Refiner use cases including downloading from Myrient, filtering local ROM collections, using symlinks, combining sources, and customizing output.
+Practical examples for common Retro-Refiner use cases including downloading from Myrient and Archive.org, filtering local ROM collections, using symlinks, combining sources, and customizing output.
 
 ---
 
