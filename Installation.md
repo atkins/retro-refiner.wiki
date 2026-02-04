@@ -17,18 +17,18 @@ Retro-Refiner is portable and works on:
 ### Method 1: Direct Download (Recommended)
 
 1. Download `retro-refiner.py` from the [releases page](https://github.com/atkins/retro-refiner/releases) or directly:
-   ```bash
+   ```shell
    curl -O https://raw.githubusercontent.com/atkins/retro-refiner/master/retro-refiner.py
    ```
 
 2. Run:
-   ```bash
+   ```shell
    python retro-refiner.py --help
    ```
 
 ### Method 2: Clone Repository
 
-```bash
+```shell
 git clone https://github.com/atkins/retro-refiner.git
 cd retro-refiner
 python retro-refiner.py --help
@@ -36,7 +36,7 @@ python retro-refiner.py --help
 
 ### Method 3: Single Command
 
-```bash
+```shell
 python -c "import urllib.request; urllib.request.urlretrieve('https://raw.githubusercontent.com/atkins/retro-refiner/master/retro-refiner.py', 'retro-refiner.py')"
 ```
 
@@ -61,7 +61,7 @@ Without these, the script uses Python's built-in urllib (slower but works everyw
 
 Run the help command to verify everything works:
 
-```bash
+```shell
 python retro-refiner.py --help
 ```
 
@@ -76,7 +76,7 @@ Retro-Refiner - Refine your ROM collection down to the essentials
 ## Updating
 
 ### If cloned via git:
-```bash
+```shell
 cd retro-refiner
 git pull
 ```
@@ -122,7 +122,7 @@ Either:
 
 ### SSL Certificate errors (network sources)
 If you get SSL errors when using HTTPS sources:
-```bash
+```shell
 pip install certifi
 ```
 Or use `--no-verify` to skip SSL verification (not recommended).

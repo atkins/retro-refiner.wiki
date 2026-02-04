@@ -303,7 +303,7 @@ The `update_mappings.py` tool helps discover new mappings by scanning ROM archiv
 
 ### List Available Systems
 
-```bash
+```shell
 python update_mappings.py --list-systems
 ```
 
@@ -313,25 +313,25 @@ Available systems: nes, snes, n64, gb, gbc, gba, nds, genesis, sms, gg, pce, psx
 
 Scan No-Intro archives for cartridge-based systems:
 
-```bash
+```shell
 python update_mappings.py --scan-myrient snes --suggest
 ```
 
 Scan Redump archives for disc-based systems:
 
-```bash
+```shell
 python update_mappings.py --scan-myrient psx --suggest
 ```
 
 ### Scan Custom Archive URL
 
-```bash
+```shell
 python update_mappings.py --scan-url https://example.com/roms/ --suggest
 ```
 
 ### Scan Local DAT Files
 
-```bash
+```shell
 python update_mappings.py --scan-dats /path/to/dat/directory --suggest
 ```
 
@@ -339,7 +339,7 @@ Supports both XML and ClrMamePro DAT formats from No-Intro and Redump.
 
 ### Save Suggestions to File
 
-```bash
+```shell
 python update_mappings.py --scan-myrient gba --suggest --output suggestions.txt
 ```
 
@@ -368,7 +368,7 @@ Scanning: https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20A
 ### Workflow for Updating Mappings
 
 1. Run the tool to discover suggestions:
-   ```bash
+   ```shell
    python update_mappings.py --scan-myrient gba --suggest
    ```
 
@@ -377,6 +377,6 @@ Scanning: https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20A
 3. Add verified mappings to `title_mappings.json` under appropriate category
 
 4. Test with retro-refiner:
-   ```bash
+   ```shell
    python retro-refiner.py -s /path/to/roms --verbose
    ```

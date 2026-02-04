@@ -13,7 +13,7 @@ python retro-refiner.py [OPTIONS]
 ### `-s, --source PATH`
 Source ROM directory or URL. Can be specified multiple times for multiple sources.
 
-```bash
+```shell
 # Single local source
 python retro-refiner.py -s /path/to/roms
 
@@ -32,7 +32,7 @@ python retro-refiner.py -s /local/roms -s https://server.com/roms/
 ### `-d, --dest PATH`
 Destination directory for selected ROMs.
 
-```bash
+```shell
 python retro-refiner.py -s /roms -d /output
 ```
 
@@ -41,7 +41,7 @@ python retro-refiner.py -s /roms -d /output
 ### `-y, --systems SYSTEM [SYSTEM ...]`
 Process only specified systems. Use `--list-systems` to see all options.
 
-```bash
+```shell
 python retro-refiner.py --systems nes snes genesis gba
 ```
 
@@ -50,14 +50,14 @@ python retro-refiner.py --systems nes snes genesis gba
 ### `-a, --auto-detect`
 Detect systems from file extensions instead of folder names. Useful for flat directories.
 
-```bash
+```shell
 python retro-refiner.py -s /mixed-roms --auto-detect
 ```
 
 ### `-c, --commit`
 Actually perform file operations. Without this flag, the script runs in dry-run mode.
 
-```bash
+```shell
 # Dry run (preview only)
 python retro-refiner.py -s /roms
 
@@ -70,14 +70,14 @@ python retro-refiner.py -s /roms --commit
 ### `-v, --verbose`
 Show detailed output including filtering decisions and selection reasoning.
 
-```bash
+```shell
 python retro-refiner.py -s /roms --verbose
 ```
 
 ### `--config PATH`
 Use specified configuration file.
 
-```bash
+```shell
 python retro-refiner.py --config /path/to/config.yaml
 ```
 
@@ -86,7 +86,7 @@ python retro-refiner.py --config /path/to/config.yaml
 ### `--list-systems`
 Display all supported systems with extensions and folder aliases, then exit.
 
-```bash
+```shell
 python retro-refiner.py --list-systems
 ```
 
@@ -97,7 +97,7 @@ python retro-refiner.py --list-systems
 ### `--link`
 Create symbolic links instead of copying files. Saves disk space but requires source to remain accessible.
 
-```bash
+```shell
 python retro-refiner.py -s /roms --link --commit
 ```
 
@@ -106,14 +106,14 @@ python retro-refiner.py -s /roms --link --commit
 ### `--hardlink`
 Create hard links instead of copying. Files must be on the same filesystem.
 
-```bash
+```shell
 python retro-refiner.py -s /roms --hardlink --commit
 ```
 
 ### `--move`
 Move files instead of copying. **Destructive** - removes files from source.
 
-```bash
+```shell
 python retro-refiner.py -s /roms --move --commit
 ```
 
@@ -122,7 +122,7 @@ python retro-refiner.py -s /roms --move --commit
 ### `--flat`
 Output all ROMs to a single folder without system subfolders.
 
-```bash
+```shell
 python retro-refiner.py -s /roms --flat --commit
 ```
 
@@ -143,7 +143,7 @@ Language is determined by region: USA/Europe = English, Japan = Japanese, etc.
 ### `--region-priority REGIONS`
 Set language priority via region order. Comma-separated list.
 
-```bash
+```shell
 # English first (default behavior)
 python retro-refiner.py --region-priority "USA,Europe,World,Japan"
 
@@ -156,7 +156,7 @@ python retro-refiner.py --region-priority "Japan,USA,World,Europe"
 ### `--keep-regions REGIONS`
 Keep multiple language versions (one ROM per listed region). Comma-separated.
 
-```bash
+```shell
 # Keep both English (USA) and Japanese versions
 python retro-refiner.py --keep-regions "USA,Japan"
 ```
@@ -168,7 +168,7 @@ python retro-refiner.py --keep-regions "USA,Japan"
 ### `--include PATTERN [PATTERN ...]`
 Include only ROMs matching glob patterns. Multiple patterns act as OR.
 
-```bash
+```shell
 # Mario games only
 python retro-refiner.py --include "*Mario*"
 
@@ -182,7 +182,7 @@ python retro-refiner.py --include "*Mega Man*" --include "*Rockman*"
 ### `--exclude PATTERN [PATTERN ...]`
 Exclude ROMs matching glob patterns. Applied after include filter.
 
-```bash
+```shell
 # Exclude betas and demos
 python retro-refiner.py --exclude "*Beta*" --exclude "*Demo*"
 ```
@@ -190,35 +190,35 @@ python retro-refiner.py --exclude "*Beta*" --exclude "*Demo*"
 ### `--exclude-protos`
 Exclude prototype ROMs (included by default).
 
-```bash
+```shell
 python retro-refiner.py --exclude-protos
 ```
 
 ### `--include-betas`
 Include beta ROMs (normally excluded).
 
-```bash
+```shell
 python retro-refiner.py --include-betas
 ```
 
 ### `--include-unlicensed`
 Include unlicensed/pirate ROMs (normally excluded).
 
-```bash
+```shell
 python retro-refiner.py --include-unlicensed
 ```
 
 ### `--year-from YEAR`
 Include only ROMs from this year or later.
 
-```bash
+```shell
 python retro-refiner.py --year-from 1990
 ```
 
 ### `--year-to YEAR`
 Include only ROMs up to this year.
 
-```bash
+```shell
 python retro-refiner.py --year-to 1999
 ```
 
@@ -229,14 +229,14 @@ python retro-refiner.py --year-to 1999
 ### `-s` (multiple)
 Specify multiple sources to merge.
 
-```bash
+```shell
 python retro-refiner.py -s /primary/roms -s /secondary/roms -s /external/roms
 ```
 
 ### `--prefer-source PATH`
 When the same ROM exists in multiple sources, prefer this source.
 
-```bash
+```shell
 python retro-refiner.py -s /verified/roms -s /other/roms --prefer-source /verified/roms
 ```
 
@@ -247,7 +247,7 @@ python retro-refiner.py -s /verified/roms -s /other/roms --prefer-source /verifi
 ### `--cache-dir PATH`
 Directory for caching downloaded files from network sources.
 
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/cache
 ```
 
@@ -256,7 +256,7 @@ python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/cache
 ### `-p, --parallel N`
 Number of parallel downloads (default: 4). Also sets connections per file when using aria2c.
 
-```bash
+```shell
 # 8 parallel downloads
 python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
 ```
@@ -268,14 +268,14 @@ python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
 ### `--ia-access-key KEY`
 Internet Archive S3 access key for downloading from archive.org. Can also be set via `IA_ACCESS_KEY` environment variable.
 
-```bash
+```shell
 python retro-refiner.py -s "https://archive.org/download/collection/" --ia-access-key YOUR_KEY --ia-secret-key YOUR_SECRET --commit
 ```
 
 ### `--ia-secret-key KEY`
 Internet Archive S3 secret key for downloading from archive.org. Can also be set via `IA_SECRET_KEY` environment variable.
 
-```bash
+```shell
 # Using environment variables (recommended - safer)
 export IA_ACCESS_KEY=your_access_key
 export IA_SECRET_KEY=your_secret_key
@@ -291,21 +291,21 @@ Get credentials at: https://archive.org/account/s3.php
 ### `--no-verify`
 Skip ROM checksum verification against DAT files. Faster but less accurate.
 
-```bash
+```shell
 python retro-refiner.py --no-verify
 ```
 
 ### `--no-dat`
 Use filename parsing instead of DAT metadata. Faster but less accurate region detection.
 
-```bash
+```shell
 python retro-refiner.py --no-dat
 ```
 
 ### `--dat-dir PATH`
 Custom directory for DAT files.
 
-```bash
+```shell
 python retro-refiner.py --dat-dir /path/to/dats
 ```
 
@@ -314,7 +314,7 @@ python retro-refiner.py --dat-dir /path/to/dats
 ### `--update-dats`
 Delete and re-download all DAT files, then exit.
 
-```bash
+```shell
 python retro-refiner.py --update-dats
 ```
 
@@ -325,7 +325,7 @@ python retro-refiner.py --update-dats
 ### `--mame-version VERSION`
 MAME version for auto-downloading data files.
 
-```bash
+```shell
 python retro-refiner.py --systems mame --mame-version 0.274
 ```
 
@@ -334,14 +334,14 @@ python retro-refiner.py --systems mame --mame-version 0.274
 ### `--no-chd`
 Skip copying CHD files for MAME. Saves significant space.
 
-```bash
+```shell
 python retro-refiner.py --systems mame --no-chd
 ```
 
 ### `--no-adult`
 Exclude adult/mature MAME games.
 
-```bash
+```shell
 python retro-refiner.py --systems mame --no-adult
 ```
 
@@ -352,21 +352,21 @@ python retro-refiner.py --systems mame --no-adult
 ### `--playlists`
 Generate M3U playlists for each system.
 
-```bash
+```shell
 python retro-refiner.py --playlists --commit
 ```
 
 ### `--gamelist`
 Generate EmulationStation `gamelist.xml` files.
 
-```bash
+```shell
 python retro-refiner.py --gamelist --commit
 ```
 
 ### `--retroarch-playlists PATH`
 Generate RetroArch `.lpl` playlists to specified directory.
 
-```bash
+```shell
 python retro-refiner.py --retroarch-playlists /path/to/retroarch/playlists --commit
 ```
 
@@ -375,7 +375,7 @@ python retro-refiner.py --retroarch-playlists /path/to/retroarch/playlists --com
 ## Examples
 
 ### Basic usage
-```bash
+```shell
 # Preview
 python retro-refiner.py -s /roms
 
@@ -384,27 +384,27 @@ python retro-refiner.py -s /roms --commit
 ```
 
 ### Fast processing
-```bash
+```shell
 python retro-refiner.py -s /roms --no-verify --no-dat --commit
 ```
 
 ### Network source
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --commit
 ```
 
 ### Specific games
-```bash
+```shell
 python retro-refiner.py -s /roms --include "*Mario*" --include "*Zelda*" --commit
 ```
 
 ### Retro collection
-```bash
+```shell
 python retro-refiner.py -s /roms --year-to 1999 --playlists --commit
 ```
 
 ### Space-saving
-```bash
+```shell
 python retro-refiner.py -s /roms --link --commit
 ```
 

@@ -4,7 +4,7 @@ Learn how to use Retro-Refiner to filter your ROM collection and keep only the b
 
 ## TL;DR
 
-```bash
+```shell
 # Preview what would be selected (dry run - no files touched)
 python retro-refiner.py -s /path/to/roms
 
@@ -37,7 +37,7 @@ Folder names are flexible - `nes`, `famicom`, `nintendo`, `fc` all work for NES.
 
 **Always start with a dry run** to see what would be selected:
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms
 ```
 
@@ -75,7 +75,7 @@ Filtered out: 2,000 ROMs
 
 Once satisfied with the preview, run with `--commit`:
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --commit
 ```
 
@@ -113,25 +113,25 @@ Skipped (duplicates):
 
 ### Process Only Specific Systems
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --systems nes snes genesis gba
 ```
 
 ### Custom Destination
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms -d /path/to/output --commit
 ```
 
 ### Use Symlinks (Save Disk Space)
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --link --commit
 ```
 
 ### Network Source (HTTP Archive)
 
-```bash
+```shell
 # Preview first
 python retro-refiner.py -s https://myserver.com/roms/
 
@@ -141,20 +141,20 @@ python retro-refiner.py -s https://myserver.com/roms/ --commit
 
 ### Fast Mode (Skip Verification)
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --no-verify --no-dat --commit
 ```
 
 ### Filter by Pattern
 
-```bash
+```shell
 # Only Mario and Zelda games
 python retro-refiner.py -s /path/to/roms --include "*Mario*" --include "*Zelda*"
 ```
 
 ### See Verbose Output
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --verbose
 ```
 

@@ -267,7 +267,7 @@ See [[Title Mappings]] for details on the mapping file format.
 
 ### Enable verbose output
 
-```bash
+```shell
 python retro-refiner.py -s /roms --verbose
 ```
 

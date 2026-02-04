@@ -9,7 +9,7 @@ By default, Retro-Refiner looks for `retro-refiner.yaml` in:
 2. Source directory (if specified with `-s`)
 
 Specify a custom location with `--config`:
-```bash
+```shell
 python retro-refiner.py --config /path/to/myconfig.yaml
 ```
 
@@ -208,7 +208,7 @@ retroarch_playlists: /path/to/retroarch/playlists
 
 Command-line arguments always override config file settings:
 
-```bash
+```shell
 # Config sets region_priority: "USA,Japan"
 # CLI overrides to Europe first:
 python retro-refiner.py --config myconfig.yaml --region-priority "Europe,USA,Japan"

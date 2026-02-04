@@ -168,7 +168,7 @@ Default priority: USA > World > Europe > Australia > Japan (English first)
 | Other | Various | 50 |
 
 Set language priority via `--region-priority`:
-```bash
+```shell
 --region-priority "Japan,USA,Europe"
 # Japanese first: Japan=100, USA=90, Europe=80
 ```
@@ -268,7 +268,7 @@ With `--include-unlicensed`, unlicensed games are scored normally but with a sma
 
 Use `--verbose` to see scoring details:
 
-```bash
+```shell
 python retro-refiner.py -s /roms --verbose
 ```
 

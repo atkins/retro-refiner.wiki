@@ -26,7 +26,7 @@ Retro-Refiner is a file management utility - it doesn't download, distribute, or
 
 By default, Retro-Refiner runs in **dry run mode** - it shows what would happen without actually doing it. Add `--commit` to actually copy files:
 
-```bash
+```shell
 python retro-refiner.py -s /roms --commit
 ```
 
@@ -34,7 +34,7 @@ python retro-refiner.py -s /roms --commit
 
 Use the `--systems` flag:
 
-```bash
+```shell
 python retro-refiner.py --systems nes snes genesis gba
 ```
 
@@ -42,7 +42,7 @@ python retro-refiner.py --systems nes snes genesis gba
 
 Use `--verbose` for detailed output:
 
-```bash
+```shell
 python retro-refiner.py -s /roms --verbose
 ```
 
@@ -52,7 +52,7 @@ Also check `_selection_log.txt` in each system folder after processing.
 
 Yes, use `-s` multiple times:
 
-```bash
+```shell
 python retro-refiner.py -s /local/roms -s /external/roms -s https://server.com/roms/
 ```
 
@@ -60,7 +60,7 @@ python retro-refiner.py -s /local/roms -s /external/roms -s https://server.com/r
 
 Use `--prefer-source`:
 
-```bash
+```shell
 python retro-refiner.py -s /verified -s /other --prefer-source /verified
 ```
 
@@ -84,7 +84,7 @@ This shouldn't happen by default. Translations are deprioritized compared to off
 
 Use `--keep-regions` (regions correspond to languages):
 
-```bash
+```shell
 # Keep both English (USA) and Japanese versions
 python retro-refiner.py --keep-regions "USA,Japan"
 ```
@@ -95,7 +95,7 @@ This keeps one ROM per listed region/language instead of just one total.
 
 Prototypes are included by default because they often represent unique or unreleased content that collectors value. Exclude them with:
 
-```bash
+```shell
 python retro-refiner.py --exclude-protos
 ```
 
@@ -103,7 +103,7 @@ python retro-refiner.py --exclude-protos
 
 Use `--include` with glob patterns:
 
-```bash
+```shell
 python retro-refiner.py --include "*Mario*" --include "*Zelda*"
 ```
 
@@ -131,7 +131,7 @@ See [[Supported Systems]] for all extensions.
 
 Yes, use `--hardlink`:
 
-```bash
+```shell
 python retro-refiner.py --hardlink --commit
 ```
 
@@ -147,7 +147,7 @@ Note: Files must be on the same filesystem.
 
 Install aria2c for significantly faster downloads:
 
-```bash
+```shell
 # macOS
 brew install aria2
 
@@ -157,7 +157,7 @@ apt install aria2
 
 Then use `--parallel` to control concurrency:
 
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
 ```
 
@@ -199,7 +199,7 @@ Retro-Refiner filters to playable arcade games.
 
 They're included by default. To exclude:
 
-```bash
+```shell
 python retro-refiner.py --systems mame --no-adult
 ```
 
@@ -214,14 +214,14 @@ CHD files are handled automatically - they're copied alongside their ROM files. 
 By default: `<source>_refined/` in the parent directory of your source.
 
 Custom location:
-```bash
+```shell
 python retro-refiner.py -s /roms -d /output
 ```
 
 ### Can I generate playlists?
 
 Yes:
-```bash
+```shell
 python retro-refiner.py --playlists --commit           # M3U playlists
 python retro-refiner.py --gamelist --commit            # EmulationStation XML
 python retro-refiner.py --retroarch-playlists /path    # RetroArch .lpl
@@ -240,7 +240,7 @@ python retro-refiner.py --retroarch-playlists /path    # RetroArch .lpl
 ### It's too slow
 
 Speed up with:
-```bash
+```shell
 python retro-refiner.py --no-verify --no-dat
 ```
 

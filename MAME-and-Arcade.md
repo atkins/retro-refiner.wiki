@@ -25,7 +25,7 @@ Arcade filtering differs from console ROM filtering:
 
 ### Basic Usage
 
-```bash
+```shell
 # Preview MAME selection
 python retro-refiner.py -s /path/to/roms --systems mame
 
@@ -35,13 +35,13 @@ python retro-refiner.py -s /path/to/roms --systems mame --commit
 
 ### FinalBurn Neo
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --systems fbneo --commit
 ```
 
 ### Both Together
 
-```bash
+```shell
 python retro-refiner.py -s /path/to/roms --systems mame fbneo --commit
 ```
 
@@ -105,13 +105,13 @@ If auto-download fails, download manually from:
 
 ### Specify MAME Version
 
-```bash
+```shell
 python retro-refiner.py --systems mame --mame-version 0.274
 ```
 
 ### Custom Data Directory
 
-```bash
+```shell
 python retro-refiner.py --systems mame --dat-dir /path/to/data
 ```
 
@@ -215,14 +215,14 @@ mame/
 ### Copying CHDs
 
 CHDs are automatically copied alongside ROMs:
-```bash
+```shell
 python retro-refiner.py --systems mame --commit
 ```
 
 ### Skip CHDs
 
 To save space, skip CHD files:
-```bash
+```shell
 python retro-refiner.py --systems mame --no-chd --commit
 ```
 
@@ -234,7 +234,7 @@ Mature-rated games (Mortal Kombat, etc.) are included by default.
 
 ### Exclude Adult Games
 
-```bash
+```shell
 python retro-refiner.py --systems mame --no-adult --commit
 ```
 
@@ -280,7 +280,7 @@ Warning: ROM xyz not found (may be wrong MAME version)
 ```
 
 ROM sets are version-specific. Ensure your ROMs match your MAME version:
-```bash
+```shell
 python retro-refiner.py --systems mame --mame-version 0.274
 ```
 
@@ -303,7 +303,7 @@ Both MAME and FBNeo use the same `catver.ini` for categories. Most game names ar
 
 ### Full MAME Processing
 
-```bash
+```shell
 # Preview
 python retro-refiner.py -s /arcade/mame --systems mame
 
@@ -313,19 +313,19 @@ python retro-refiner.py -s /arcade/mame --systems mame --commit
 
 ### MAME Without CHDs
 
-```bash
+```shell
 python retro-refiner.py -s /arcade/mame --systems mame --no-chd --commit
 ```
 
 ### Family-Friendly Arcade
 
-```bash
+```shell
 python retro-refiner.py -s /arcade --systems mame fbneo --no-adult --commit
 ```
 
 ### Specific MAME Version
 
-```bash
+```shell
 python retro-refiner.py -s /arcade/mame --systems mame --mame-version 0.274 --commit
 ```
 

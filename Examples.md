@@ -10,7 +10,7 @@ Grab a refined ROM set from Myrient in one command. Combines the full No-Intro s
 
 ### Game Boy Advance
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Advance%20%5BT-En%5D%20Collection/" \
@@ -19,7 +19,7 @@ python retro-refiner.py \
 
 ### NES
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Famicom%20%5BT-En%5D%20Collection/" \
@@ -28,7 +28,7 @@ python retro-refiner.py \
 
 ### SNES
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Famicom%20%5BT-En%5D%20Collection/" \
@@ -37,7 +37,7 @@ python retro-refiner.py \
 
 ### Game Boy
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20%5BT-En%5D%20Collection/" \
@@ -46,7 +46,7 @@ python retro-refiner.py \
 
 ### Game Boy Color
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Color%20%5BT-En%5D%20Collection/" \
@@ -55,7 +55,7 @@ python retro-refiner.py \
 
 ### Nintendo DS
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20DS%20(Decrypted)/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20DS%20%5BT-En%5D%20Collection/" \
@@ -64,7 +64,7 @@ python retro-refiner.py \
 
 ### Sega Genesis / Mega Drive
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20%5BT-En%5D%20Collection/" \
@@ -73,7 +73,7 @@ python retro-refiner.py \
 
 ### PlayStation
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" \
   -s "https://myrient.erista.me/files/T-En%20Collection/Sony%20-%20PlayStation%20%5BT-En%5D%20Collection/" \
@@ -101,7 +101,7 @@ python retro-refiner.py \
 
 ### Refine a single system folder
 
-```bash
+```shell
 # Process a local NES ROM folder
 python retro-refiner.py -s /path/to/roms/nes
 
@@ -114,7 +114,7 @@ python retro-refiner.py -s /path/to/roms/genesis --commit
 
 ### Refine an entire ROM collection with multiple systems
 
-```bash
+```shell
 # Process all system subfolders (nes/, snes/, genesis/, etc.)
 python retro-refiner.py -s /path/to/roms --commit
 
@@ -149,7 +149,7 @@ One of the most powerful ways to use Retro-Refiner is with symbolic links (`--li
 
 **Example setup:**
 
-```bash
+```shell
 # Your folder structure:
 # /Games/
 #   archive/          <- Full ROM sets (50+ GB)
@@ -174,7 +174,7 @@ python retro-refiner.py \
 
 **Create multiple "views" of the same archive:**
 
-```bash
+```shell
 # USA-only collection for your main setup
 python retro-refiner.py \
   -s /Games/archive \
@@ -203,7 +203,7 @@ python retro-refiner.py \
 
 **Hard links vs symbolic links:**
 
-```bash
+```shell
 # Symbolic links (--link)
 # - Work across filesystems
 # - Show as shortcuts in file browsers
@@ -222,7 +222,7 @@ python retro-refiner.py -s /path/to/roms --hardlink --commit
 
 ### Specify a custom destination
 
-```bash
+```shell
 # Output to a specific directory
 python retro-refiner.py -s /path/to/roms -d /path/to/output --commit
 
@@ -238,7 +238,7 @@ python retro-refiner.py -s ~/ROMs -d /Volumes/RetroUSB/roms --commit
 
 ### Fetch a single system (No-Intro)
 
-```bash
+```shell
 # Vectrex (small set, good for testing)
 python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/GCE%20-%20Vectrex/" --commit
 
@@ -259,7 +259,7 @@ python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20
 
 For faster downloads, install aria2c and use `--parallel`:
 
-```bash
+```shell
 # Install aria2c (recommended)
 brew install aria2        # macOS
 apt install aria2         # Linux
@@ -273,7 +273,7 @@ python retro-refiner.py \
 
 ### Fetch CD-based systems (Redump)
 
-```bash
+```shell
 # PlayStation (large files benefit from parallel connections)
 python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" --parallel 4 --commit
 
@@ -300,7 +300,7 @@ https://archive.org/account/s3.php
 
 **Using environment variables (recommended):**
 
-```bash
+```shell
 # Set credentials (safer - no keys in shell history)
 export IA_ACCESS_KEY=your_access_key
 export IA_SECRET_KEY=your_secret_key
@@ -314,7 +314,7 @@ python retro-refiner.py -s "https://archive.org/download/your-collection-name/" 
 
 **Using command line arguments:**
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://archive.org/download/sega_saturn/" \
   --ia-access-key YOUR_ACCESS_KEY \
@@ -330,7 +330,7 @@ python retro-refiner.py \
 
 ### Merge local ROMs with remote source
 
-```bash
+```shell
 # Prefer local ROMs, fill gaps from remote
 python retro-refiner.py \
   -s /path/to/local/roms \
@@ -341,7 +341,7 @@ python retro-refiner.py \
 
 ### Combine multiple remote sources
 
-```bash
+```shell
 # Fetch from multiple Myrient paths
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
@@ -351,7 +351,7 @@ python retro-refiner.py \
 
 ### Update an existing collection with new releases
 
-```bash
+```shell
 # Your existing refined set + remote source for updates
 python retro-refiner.py \
   -s /path/to/existing/refined \
@@ -366,7 +366,7 @@ python retro-refiner.py \
 
 ### Filter by game name patterns
 
-```bash
+```shell
 # Only Mario games
 python retro-refiner.py -s /path/to/roms --include "*Mario*" --commit
 
@@ -389,7 +389,7 @@ python retro-refiner.py -s /path/to/roms \
 
 ### Filter by year
 
-```bash
+```shell
 # Only games from 1985-1995
 python retro-refiner.py -s /path/to/roms --year-from 1985 --year-to 1995 --commit
 
@@ -399,7 +399,7 @@ python retro-refiner.py -s /path/to/roms --year-from 1990 --commit
 
 ### Region priority customization
 
-```bash
+```shell
 # Prefer Japanese versions first
 python retro-refiner.py -s /path/to/roms --region-priority "Japan,USA,Europe" --commit
 
@@ -412,7 +412,7 @@ python retro-refiner.py -s /path/to/roms --keep-regions "USA,Japan" --commit
 
 ### Include/exclude special ROM types
 
-```bash
+```shell
 # Include beta and prototype ROMs
 python retro-refiner.py -s /path/to/roms --include-betas --commit
 
@@ -429,7 +429,7 @@ python retro-refiner.py -s /path/to/roms --include-unlicensed --commit
 
 ### Generate playlists
 
-```bash
+```shell
 # Generate M3U playlists for each system
 python retro-refiner.py -s /path/to/roms --playlists --commit
 
@@ -445,7 +445,7 @@ python retro-refiner.py -s /path/to/roms --playlists --gamelist --commit
 
 ### Flat output (no system subfolders)
 
-```bash
+```shell
 # All ROMs in one folder (useful for single-system devices)
 python retro-refiner.py -s /path/to/roms/nes --flat --commit
 ```
@@ -456,7 +456,7 @@ python retro-refiner.py -s /path/to/roms/nes --flat --commit
 
 ### Build a curated handheld collection
 
-```bash
+```shell
 # Game Boy family for a handheld device
 python retro-refiner.py \
   -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
@@ -469,7 +469,7 @@ python retro-refiner.py \
 
 ### Build a "best of" collection
 
-```bash
+```shell
 # Top Nintendo franchises only
 python retro-refiner.py \
   -s /path/to/full/collection \
@@ -487,7 +487,7 @@ python retro-refiner.py \
 
 ### Retro-only collection (pre-2000)
 
-```bash
+```shell
 python retro-refiner.py \
   -s /path/to/roms \
   --year-to 1999 \
@@ -498,7 +498,7 @@ python retro-refiner.py \
 
 ### MAME arcade filtering
 
-```bash
+```shell
 # Filter MAME set by category
 python retro-refiner.py \
   -s /path/to/mame/roms \
@@ -515,7 +515,7 @@ python retro-refiner.py -s /path/to/mame/roms --no-chd --commit
 
 ### Verbose output for debugging
 
-```bash
+```shell
 # See detailed filtering decisions
 python retro-refiner.py -s /path/to/roms -v
 
@@ -525,7 +525,7 @@ python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/GCE%20-%20V
 
 ### Using a config file
 
-```bash
+```shell
 # Generate default config
 python retro-refiner.py -s /path/to/roms  # Creates retro-refiner.yaml on first run
 

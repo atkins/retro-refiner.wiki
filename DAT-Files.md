@@ -111,7 +111,7 @@ dat_files/
 ```
 
 Custom location:
-```bash
+```shell
 python retro-refiner.py --dat-dir /path/to/dats
 ```
 
@@ -127,7 +127,7 @@ Downloading DAT for nes...
 ### Manual Update
 
 Force re-download of all DATs:
-```bash
+```shell
 python retro-refiner.py --update-dats
 ```
 
@@ -178,7 +178,7 @@ Bad Dumps: 2 (0.2%)
 ### Skip Verification Only
 
 Check filenames but skip CRC calculation:
-```bash
+```shell
 python retro-refiner.py --no-verify
 ```
 
@@ -189,7 +189,7 @@ python retro-refiner.py --no-verify
 ### Skip DAT Entirely
 
 Use filename parsing only:
-```bash
+```shell
 python retro-refiner.py --no-dat
 ```
 
@@ -201,7 +201,7 @@ python retro-refiner.py --no-dat
 ### Skip Both
 
 Maximum speed, filename-only mode:
-```bash
+```shell
 python retro-refiner.py --no-verify --no-dat
 ```
 

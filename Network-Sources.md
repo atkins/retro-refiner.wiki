@@ -6,7 +6,7 @@ Retro-Refiner can fetch ROMs directly from HTTP/HTTPS servers like Myrient and A
 
 Instead of downloading entire ROM sets manually, point Retro-Refiner at a web server:
 
-```bash
+```shell
 python retro-refiner.py -s https://myserver.com/roms/
 ```
 
@@ -20,14 +20,14 @@ The tool will:
 
 ### Preview (Dry Run)
 
-```bash
+```shell
 # See what would be downloaded without downloading
 python retro-refiner.py -s https://myserver.com/roms/
 ```
 
 ### Download Selected ROMs
 
-```bash
+```shell
 # Actually download the files
 python retro-refiner.py -s https://myserver.com/roms/ --commit
 ```
@@ -84,7 +84,7 @@ Files listed in HTML tables:
 ### Directory URLs
 
 End URLs with `/` to indicate directories:
-```bash
+```shell
 # Correct - scans as directory
 python retro-refiner.py -s https://server.com/roms/
 
@@ -109,7 +109,7 @@ https://server.com/roms/
 ### Mixed Sources
 
 Combine local and network sources:
-```bash
+```shell
 python retro-refiner.py \
   -s /local/roms \
   -s https://server1.com/roms/ \
@@ -133,7 +133,7 @@ Example:
 
 ### Custom Cache Directory
 
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/cache
 ```
 
@@ -148,7 +148,7 @@ python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/cache
 
 All filtering happens **before** any downloads occur:
 
-```bash
+```shell
 # Only download Mario games
 python retro-refiner.py -s https://server.com/roms/ --include "*Mario*" --commit
 
@@ -241,7 +241,7 @@ The file may have been removed. Retro-Refiner continues with other files.
 ### Process Systems Individually
 
 For large archives, process one system at a time:
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --systems nes --commit
 python retro-refiner.py -s https://server.com/roms/ --systems snes --commit
 ```
@@ -249,7 +249,7 @@ python retro-refiner.py -s https://server.com/roms/ --systems snes --commit
 ### Use Filters
 
 Reduce download size with filters:
-```bash
+```shell
 # Only specific games
 python retro-refiner.py -s https://server.com/roms/ --include "*Mario*" --commit
 
@@ -260,7 +260,7 @@ python retro-refiner.py -s https://server.com/roms/ --year-from 1990 --year-to 1
 ### Local Cache
 
 Use a persistent cache directory:
-```bash
+```shell
 python retro-refiner.py -s https://server.com/roms/ --cache-dir /data/rom-cache --commit
 ```
 
@@ -279,7 +279,7 @@ Retro-Refiner auto-detects the best available download tool:
 | Python urllib | Fallback | Sequential downloads (slowest) |
 
 Install aria2c for best performance:
-```bash
+```shell
 # macOS
 brew install aria2
 
@@ -294,7 +294,7 @@ dnf install aria2
 
 Control concurrency with `--parallel`:
 
-```bash
+```shell
 # 8 simultaneous downloads
 python retro-refiner.py -s https://server.com/roms/ --parallel 8 --commit
 
@@ -329,7 +329,7 @@ During downloads, a live progress display shows:
 
 Safer approach—no keys visible in shell history:
 
-```bash
+```shell
 export IA_ACCESS_KEY=your_access_key
 export IA_SECRET_KEY=your_secret_key
 
@@ -339,7 +339,7 @@ python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --commit
 
 ### Using Command Line Arguments
 
-```bash
+```shell
 python retro-refiner.py \
   -s "https://archive.org/download/sega_saturn/" \
   --ia-access-key YOUR_ACCESS_KEY \
@@ -363,7 +363,7 @@ Retro-Refiner automatically detects Archive.org URLs and applies authentication 
 
 ### Basic Download
 
-```bash
+```shell
 # Preview
 python retro-refiner.py -s https://archive.example.com/roms/
 
@@ -373,7 +373,7 @@ python retro-refiner.py -s https://archive.example.com/roms/ --commit
 
 ### Specific Systems
 
-```bash
+```shell
 python retro-refiner.py \
   -s https://archive.example.com/roms/ \
   --systems nes snes genesis gba \
@@ -382,7 +382,7 @@ python retro-refiner.py \
 
 ### Filtered Collection
 
-```bash
+```shell
 python retro-refiner.py \
   -s https://archive.example.com/roms/ \
   --include "*Mario*" --include "*Zelda*" --include "*Metroid*" \
@@ -392,7 +392,7 @@ python retro-refiner.py \
 
 ### Multiple Archives
 
-```bash
+```shell
 python retro-refiner.py \
   -s https://archive1.example.com/roms/ \
   -s https://archive2.example.com/more-roms/ \
