@@ -24,6 +24,7 @@
 - [Network Sources](Network-Sources)
 - [DAT Files](DAT-Files)
 - [MAME and Arcade](MAME-and-Arcade)
+- [TeknoParrot](TeknoParrot)
 
 ---
 

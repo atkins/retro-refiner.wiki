@@ -347,6 +347,41 @@ python retro-refiner.py --systems mame --no-adult
 
 ---
 
+## TeknoParrot Options
+
+### `--tp-include-platforms PLATFORMS`
+Only include TeknoParrot games from specified hardware platforms. Comma-separated list.
+
+```shell
+# Only Sega platforms
+python retro-refiner.py --systems teknoparrot --tp-include-platforms "Sega Nu,Sega RingEdge"
+
+# Only Taito Type X series
+python retro-refiner.py --systems teknoparrot --tp-include-platforms "Taito Type X,Taito Type X2,Taito Type X3"
+```
+
+### `--tp-exclude-platforms PLATFORMS`
+Exclude TeknoParrot games from specified hardware platforms. Comma-separated list.
+
+```shell
+# Exclude Windows PC games
+python retro-refiner.py --systems teknoparrot --tp-exclude-platforms "Windows PC"
+```
+
+### `--tp-all-versions`
+Keep all versions of TeknoParrot games instead of selecting only the latest.
+
+```shell
+# Keep all versions (Ver.1, Ver.2, etc.)
+python retro-refiner.py --systems teknoparrot --tp-all-versions --commit
+```
+
+**Default:** Latest version only (deduplicates Ver.1/Ver.2 games)
+
+See [TeknoParrot](TeknoParrot) for more details on platform filtering and version deduplication.
+
+---
+
 ## Export Options
 
 ### `--playlists`

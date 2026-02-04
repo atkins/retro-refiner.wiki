@@ -80,6 +80,22 @@ python retro-refiner.py \
   --commit
 ```
 
+### TeknoParrot (Modern Arcade)
+
+```shell
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/TeknoParrot/" \
+  --systems teknoparrot --commit
+```
+
+Filter by hardware platform:
+```shell
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/TeknoParrot/" \
+  --systems teknoparrot \
+  --tp-include-platforms "Sega Nu,Sega RingEdge,Taito Type X2" --commit
+```
+
 > **Tip:** Remove `--commit` to preview what will be selected without downloading anything.
 
 ---
