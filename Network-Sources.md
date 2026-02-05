@@ -94,8 +94,14 @@ python retro-refiner.py -s https://server.com/roms
 
 ### Nested Directories
 
-Retro-Refiner recursively scans subdirectories (up to 3 levels):
+Use `-r` (recursive) to scan subdirectories (up to 3 levels by default):
 
+```shell
+# Scan all system folders recursively
+python retro-refiner.py -s https://server.com/roms/ -r --commit
+```
+
+Directory structure:
 ```
 https://server.com/roms/
 ├── nes/
@@ -104,6 +110,11 @@ https://server.com/roms/
 │   └── (SNES ROMs)
 └── genesis/
     └── (Genesis ROMs)
+```
+
+Control recursion depth with `--max-depth`:
+```shell
+python retro-refiner.py -s https://server.com/roms/ -r --max-depth 2 --commit
 ```
 
 ### Mixed Sources
@@ -235,6 +246,42 @@ Error: 404 Not Found - https://server.com/roms/game.zip
 ```
 
 The file may have been removed. Retro-Refiner continues with other files.
+
+## Scanning Performance
+
+### Parallel Directory Scanning
+
+When scanning sources with many subdirectories (like MAME CHDs with 600+ game folders), Retro-Refiner uses parallel HTTP requests to dramatically speed up scanning.
+
+| Scenario | Sequential | Parallel (16 workers) | Improvement |
+|----------|-----------|----------------------|-------------|
+| MAME CHDs (673 folders) | ~8+ min | ~48 sec | **10x faster** |
+| No-Intro (100 systems) | ~10 sec | ~1 sec | **10x faster** |
+
+Control parallelism with `--scan-workers`:
+```shell
+# Use 32 workers for faster scanning
+python retro-refiner.py -s "https://myrient.erista.me/files/MAME/CHDs%20(merged)/" --scan-workers 32
+
+# Lower workers if server rate-limits
+python retro-refiner.py -s https://server.com/roms/ --scan-workers 4
+```
+
+**Default:** 16 parallel workers
+
+### Progress Display
+
+During scanning, a progress bar shows:
+- Folders scanned and total count
+- Elapsed time and ETA
+- Throughput (folders/second)
+
+```
+Scanning 673 game folders in parallel...
+  |####################| 673/673 [48s<0s, 14.1/s]
+```
+
+---
 
 ## Performance Tips
 
@@ -398,4 +445,27 @@ python retro-refiner.py \
   -s https://archive2.example.com/more-roms/ \
   --prefer-source https://archive1.example.com/roms/ \
   --commit
+```
+
+### FinalBurn Neo (Arcade)
+
+```shell
+# Arcade ROMs only
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/FinalBurn%20Neo/arcade/" \
+  --systems fbneo --commit
+
+# All FBNeo systems (arcade, coleco, msx, etc.)
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/FinalBurn%20Neo/" \
+  -r --commit
+```
+
+### MAME CHDs
+
+```shell
+# MAME CHD files (large arcade games with CD/HDD data)
+python retro-refiner.py \
+  -s "https://myrient.erista.me/files/MAME/CHDs%20(merged)/" \
+  --systems mame --commit
 ```

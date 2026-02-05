@@ -242,6 +242,43 @@ python retro-refiner.py -s /verified/roms -s /other/roms --prefer-source /verifi
 
 ---
 
+## Scanning Options
+
+### `-r, --recursive`
+Enable recursive scanning of subdirectories. Required for sources with nested system folders.
+
+```shell
+# Scan all systems from FinalBurn Neo
+python retro-refiner.py -s "https://myrient.erista.me/files/FinalBurn%20Neo/" -r --commit
+
+# Scan Myrient No-Intro (multiple system folders)
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/" -r --systems nes snes --commit
+```
+
+**Default:** Non-recursive (scans only the specified directory)
+
+### `--max-depth N`
+Maximum subdirectory depth when using recursive scanning.
+
+```shell
+# Limit recursion to 2 levels deep
+python retro-refiner.py -s https://server.com/roms/ -r --max-depth 2 --commit
+```
+
+**Default:** 3
+
+### `--scan-workers N`
+Number of parallel workers for scanning network directories. Higher values speed up scanning of sources with many subdirectories.
+
+```shell
+# Use 32 workers for faster scanning
+python retro-refiner.py -s "https://myrient.erista.me/files/MAME/CHDs%20(merged)/" --scan-workers 32
+```
+
+**Default:** 16
+
+---
+
 ## Network Options
 
 ### `--cache-dir PATH`
