@@ -182,9 +182,10 @@ Check filenames but skip CRC calculation:
 python retro-refiner.py --no-verify
 ```
 
-- Faster processing
+- Faster processing (skips CRC calculation entirely)
 - Still uses DAT for metadata
 - No verification report generated
+- Note: CRC is already deferred to selected ROMs only, so the speedup is smaller than it used to be
 
 ### Skip DAT Entirely
 
@@ -225,13 +226,35 @@ with open('game.nes', 'rb') as f:
     crc32 = zlib.crc32(f.read())
 ```
 
+### Deferred Calculation
+
+CRC calculation is deferred to a **post-selection pass**. Instead of calculating CRC for every ROM during parsing, Retro-Refiner:
+
+1. Parses all ROMs using filename metadata only
+2. Groups and selects the best ROM per game
+3. Calculates CRC **only for selected ROMs** (~1 per game)
+4. Enriches selected ROMs with DAT metadata (region overrides)
+
+This reduces CRC I/O by ~3-5x compared to calculating for all ROMs upfront. For a system with 3,000 ROMs that selects 800, only 800 CRC calculations are performed instead of 3,000.
+
+### CRC Caching
+
+CRC results are cached persistently in `_crc_cache.json` (stored in each system's destination folder). The cache:
+
+- **Keys** by file path
+- **Invalidates** when file modification time or size changes
+- **Persists** across runs, making re-runs nearly instant for unchanged files
+- **Cleaned** by `--clean` flag
+
+On subsequent runs with the same ROM files, CRC lookups are served from cache without any file I/O.
+
 ### Performance
 
-CRC calculation is CPU-intensive:
+CRC calculation is I/O-intensive:
 - ~1000 small ROMs/minute
 - ~100 large ROMs/minute (CD images)
 
-Use `--no-verify` for faster processing.
+With deferred calculation and caching, typical re-runs skip most CRC work entirely. Use `--no-verify` to skip CRC calculation altogether.
 
 ## Troubleshooting
 
@@ -293,13 +316,14 @@ Processing continues with filename parsing.
 
 ## Adding New DAT Mappings
 
-Edit `LIBRETRO_DAT_SYSTEMS` in `retro-refiner.py`:
+Add a `dat_name` field to the system entry in `data/systems.json`:
 
-```python
-LIBRETRO_DAT_SYSTEMS = {
-    'system-name': 'Full DAT Name in libretro-database',
-    # Example:
-    'newsystem': 'Manufacturer - New System',
+```json
+{
+  "newsystem": {
+    "name": "New System",
+    "dat_name": "Manufacturer - New System"
+  }
 }
 ```
 
@@ -321,7 +345,7 @@ The `parse_clrmamepro_dat()` function handles:
 ### Checksum Matching
 
 ROMs are matched by:
-1. CRC32 (primary)
+1. CRC32 (primary, calculated post-selection and cached in `_crc_cache.json`)
 2. Filename (fallback)
 
 This handles renamed files as long as content matches.

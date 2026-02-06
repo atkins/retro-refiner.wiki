@@ -326,7 +326,7 @@ Get credentials at: https://archive.org/account/s3.php
 ## DAT Options
 
 ### `--no-verify`
-Skip ROM checksum verification against DAT files. Faster but less accurate.
+Skip ROM checksum verification against DAT files. CRC is normally calculated only for selected ROMs (not all) and cached in `_crc_cache.json` for fast re-runs.
 
 ```shell
 python retro-refiner.py --no-verify
@@ -354,6 +354,22 @@ Delete and re-download all DAT files, then exit.
 ```shell
 python retro-refiner.py --update-dats
 ```
+
+### `--clean`
+Delete cache, DAT files, CRC caches, logs, playlists, and other generated data, then exit.
+
+```shell
+python retro-refiner.py --clean
+```
+
+Removes:
+- `dat_files/` directory (downloaded DAT files)
+- `cache/` directory (downloaded ROM cache)
+- `_selection_log.txt` files
+- `_verification_report.txt` files
+- `_crc_cache.json` files (persistent CRC cache)
+- `gamelist.xml` files
+- `.m3u` and `.lpl` playlists
 
 ---
 
@@ -457,7 +473,11 @@ python retro-refiner.py -s /roms --commit
 
 ### Fast processing
 ```shell
+# Skip all verification (fastest)
 python retro-refiner.py -s /roms --no-verify --no-dat --commit
+
+# Re-runs are fast automatically (CRC results cached in _crc_cache.json)
+python retro-refiner.py -s /roms --commit
 ```
 
 ### Network source

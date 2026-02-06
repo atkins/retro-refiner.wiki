@@ -115,7 +115,7 @@ Not required, but recommended. Verification confirms your ROMs are known good du
 
 ### What's the difference between `--no-verify` and `--no-dat`?
 
-- `--no-verify`: Skip CRC checksum verification (faster, still uses DAT for metadata)
+- `--no-verify`: Skip CRC checksum verification on selected ROMs (faster, still uses DAT for metadata). CRC results are cached between runs, so subsequent runs are fast even with verification enabled.
 - `--no-dat`: Skip DAT entirely, use filename parsing only (fastest, less accurate)
 
 ### What file formats are supported?
@@ -181,7 +181,7 @@ Yes. Downloaded files are cached in `<source>/cache/` by default. Use `--cache-d
 
 ### Why is verification disabled for network sources?
 
-Verification requires calculating checksums, which can only happen after downloading. To filter before downloading, verification is skipped for network sources.
+Verification requires calculating checksums after downloading files. Since Retro-Refiner filters before downloading (only selected ROMs are fetched), CRC verification is skipped for network sources. For verified sets, download to a local directory first, then re-run with verification enabled — CRC results are cached for fast re-runs.
 
 ## MAME/Arcade
 
@@ -245,6 +245,8 @@ python retro-refiner.py --no-verify --no-dat
 ```
 
 Or process one system at a time.
+
+**Note:** CRC results are automatically cached in `_crc_cache.json`, so re-runs are significantly faster even with verification enabled. The first run calculates CRC only for selected ROMs (not all), and subsequent runs use cached results.
 
 ### I'm getting wrong results
 

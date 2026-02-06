@@ -194,14 +194,14 @@ Cache directory: /home/user/roms_refined/cache/
 
 **Important:** ROM verification is automatically disabled for network sources.
 
-Why? Checksums can only be calculated after downloading, defeating the purpose of filter-before-download.
+Why? CRC verification happens as a post-selection pass (only selected ROMs are verified). For network sources, this would still require downloading files before verification, defeating the purpose of filter-before-download.
 
 ROMs from network sources are:
 - Filtered by filename only
 - Not verified against DAT checksums
 - Assumed to match No-Intro naming
 
-For verified ROMs, download to a local directory first, then run Retro-Refiner locally with verification enabled.
+For verified ROMs, download to a local directory first, then run Retro-Refiner locally with verification enabled. CRC results are cached in `_crc_cache.json` for fast subsequent runs.
 
 ## Error Handling
 

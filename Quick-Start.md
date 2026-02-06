@@ -145,6 +145,8 @@ python retro-refiner.py -s https://myserver.com/roms/ --commit
 python retro-refiner.py -s /path/to/roms --no-verify --no-dat --commit
 ```
 
+**Note:** Re-runs are fast even with verification enabled — CRC results are cached automatically in `_crc_cache.json` and only calculated for selected ROMs. Use `--clean` to clear cached data.
+
 ### Filter by Pattern
 
 ```shell

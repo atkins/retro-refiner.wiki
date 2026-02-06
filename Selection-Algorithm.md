@@ -13,6 +13,7 @@ The selection process follows these steps:
 5. **Filter** - Remove unwanted categories
 6. **Score** - Rank candidates by quality
 7. **Select** - Choose the best ROM per game
+8. **Enrich** - CRC/DAT verification on selected ROMs only
 
 ## Step 1: Scanning
 
@@ -232,6 +233,20 @@ By default, if a Japan-only game has an English translation, the translation is 
   - Fire Emblem - Thracia 776 (Japan).zip           → Score: 60
   - Fire Emblem - Thracia 776 (Japan) [T-En].zip    → Score: 75 ✓ SELECTED
 ```
+
+## Step 8: DAT Enrichment (Post-Selection)
+
+After selection, CRC checksums are calculated **only for the selected ROMs** and matched against DAT entries. This is a performance optimization — instead of calculating CRC for every ROM during parsing (~3,000 for a typical system), only the selected ROMs (~800) need verification.
+
+If a DAT match is found, the ROM's region metadata may be updated with more accurate information from the DAT entry. Results are cached in `_crc_cache.json` for fast re-runs.
+
+```
+Selected: Pokemon Red Version (USA).zip
+  CRC32: 3337EC46 → Matched in DAT ✓
+  Region confirmed: USA
+```
+
+This step is skipped when using `--no-dat`.
 
 ## Special Cases
 
