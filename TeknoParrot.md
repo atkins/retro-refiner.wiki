@@ -38,9 +38,7 @@ python retro-refiner.py -s /path/to/roms --systems teknoparrot --commit
 
 ```shell
 # Download all TeknoParrot games (latest version of each)
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --commit
 ```
 
 ## Version Deduplication
@@ -69,12 +67,10 @@ Only include games from certain hardware platforms:
 
 ```shell
 # Only Sega platforms
-python retro-refiner.py -s /path/to/roms --systems teknoparrot \
-  --tp-include-platforms "Sega Nu,Sega RingEdge,Sega RingEdge 2" --commit
+python retro-refiner.py -s /path/to/roms --systems teknoparrot --tp-include-platforms "Sega Nu,Sega RingEdge,Sega RingEdge 2" --commit
 
 # Only Taito Type X series
-python retro-refiner.py -s /path/to/roms --systems teknoparrot \
-  --tp-include-platforms "Taito Type X,Taito Type X2,Taito Type X3" --commit
+python retro-refiner.py -s /path/to/roms --systems teknoparrot --tp-include-platforms "Taito Type X,Taito Type X2,Taito Type X3" --commit
 ```
 
 ### Exclude Specific Platforms
@@ -83,8 +79,7 @@ Exclude games from certain platforms:
 
 ```shell
 # Exclude Windows PC games
-python retro-refiner.py -s /path/to/roms --systems teknoparrot \
-  --tp-exclude-platforms "Windows PC" --commit
+python retro-refiner.py -s /path/to/roms --systems teknoparrot --tp-exclude-platforms "Windows PC" --commit
 ```
 
 ### Supported Hardware Platforms
@@ -195,9 +190,7 @@ Initial D Arcade Stage Zero (1.00.00) (2016) [Sega Nu] [TP]
 ### Full TeknoParrot Set (Latest Versions)
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --commit
 ```
 
 Result: ~432 games, 1.31 TB (20% reduction)
@@ -205,11 +198,7 @@ Result: ~432 games, 1.31 TB (20% reduction)
 ### Sega Hardware Only
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot \
-  --tp-include-platforms "Sega Nu,Sega RingEdge,Sega RingEdge 2,Sega RingWide,Sega Lindbergh" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --tp-include-platforms "Sega Nu,Sega RingEdge,Sega RingEdge 2,Sega RingWide,Sega Lindbergh" --commit
 ```
 
 Result: ~50 games, focused on Sega arcade hardware
@@ -217,20 +206,13 @@ Result: ~50 games, focused on Sega arcade hardware
 ### Fighting Games Collection
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot \
-  --include "*BlazBlue*" --include "*Guilty Gear*" --include "*Tekken*" --include "*Street Fighter*" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --include "*BlazBlue*" --include "*Guilty Gear*" --include "*Tekken*" --include "*Street Fighter*" --commit
 ```
 
 ### All Versions for Testing
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot \
-  --tp-all-versions --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --tp-all-versions --commit
 ```
 
 ## Troubleshooting

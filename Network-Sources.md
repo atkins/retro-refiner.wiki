@@ -121,10 +121,7 @@ python retro-refiner.py -s https://server.com/roms/ -r --max-depth 2 --commit
 
 Combine local and network sources:
 ```shell
-python retro-refiner.py \
-  -s /local/roms \
-  -s https://server1.com/roms/ \
-  -s https://server2.com/more-roms/
+python retro-refiner.py -s /local/roms -s https://server1.com/roms/ -s https://server2.com/more-roms/
 ```
 
 ## Caching
@@ -387,11 +384,7 @@ python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --commit
 ### Using Command Line Arguments
 
 ```shell
-python retro-refiner.py \
-  -s "https://archive.org/download/sega_saturn/" \
-  --ia-access-key YOUR_ACCESS_KEY \
-  --ia-secret-key YOUR_SECRET_KEY \
-  --commit
+python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --ia-access-key YOUR_ACCESS_KEY --ia-secret-key YOUR_SECRET_KEY --commit
 ```
 
 ### Authentication Detection
@@ -421,51 +414,34 @@ python retro-refiner.py -s https://archive.example.com/roms/ --commit
 ### Specific Systems
 
 ```shell
-python retro-refiner.py \
-  -s https://archive.example.com/roms/ \
-  --systems nes snes genesis gba \
-  --commit
+python retro-refiner.py -s https://archive.example.com/roms/ --systems nes snes genesis gba --commit
 ```
 
 ### Filtered Collection
 
 ```shell
-python retro-refiner.py \
-  -s https://archive.example.com/roms/ \
-  --include "*Mario*" --include "*Zelda*" --include "*Metroid*" \
-  --region-priority "USA,Europe" \
-  --commit
+python retro-refiner.py -s https://archive.example.com/roms/ --include "*Mario*" --include "*Zelda*" --include "*Metroid*" --region-priority "USA,Europe" --commit
 ```
 
 ### Multiple Archives
 
 ```shell
-python retro-refiner.py \
-  -s https://archive1.example.com/roms/ \
-  -s https://archive2.example.com/more-roms/ \
-  --prefer-source https://archive1.example.com/roms/ \
-  --commit
+python retro-refiner.py -s https://archive1.example.com/roms/ -s https://archive2.example.com/more-roms/ --prefer-source https://archive1.example.com/roms/ --commit
 ```
 
 ### FinalBurn Neo (Arcade)
 
 ```shell
 # Arcade ROMs only
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/FinalBurn%20Neo/arcade/" \
-  --systems fbneo --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/FinalBurn%20Neo/arcade/" --systems fbneo --commit
 
 # All FBNeo systems (arcade, coleco, msx, etc.)
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/FinalBurn%20Neo/" \
-  -r --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/FinalBurn%20Neo/" -r --commit
 ```
 
 ### MAME CHDs
 
 ```shell
 # MAME CHD files (large arcade games with CD/HDD data)
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/MAME/CHDs%20(merged)/" \
-  --systems mame --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/MAME/CHDs%20(merged)/" --systems mame --commit
 ```

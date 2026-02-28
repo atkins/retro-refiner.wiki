@@ -11,89 +11,60 @@ Grab a refined ROM set from Myrient in one command. Combines the full No-Intro s
 ### Game Boy Advance
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Advance%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Advance%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### NES
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Famicom%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Famicom%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### SNES
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Famicom%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Super%20Nintendo%20Entertainment%20System/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Super%20Famicom%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### Game Boy
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### Game Boy Color
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Color%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Game%20Boy%20Color%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### Nintendo DS
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20DS%20(Decrypted)/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20DS%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20DS%20(Decrypted)/" -s "https://myrient.erista.me/files/T-En%20Collection/Nintendo%20-%20Nintendo%20DS%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### Sega Genesis / Mega Drive
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" -s "https://myrient.erista.me/files/T-En%20Collection/Sega%20-%20Mega%20Drive%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### PlayStation
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" \
-  -s "https://myrient.erista.me/files/T-En%20Collection/Sony%20-%20PlayStation%20%5BT-En%5D%20Collection/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/Redump/Sony%20-%20PlayStation/" -s "https://myrient.erista.me/files/T-En%20Collection/Sony%20-%20PlayStation%20%5BT-En%5D%20Collection/" --commit
 ```
 
 ### TeknoParrot (Modern Arcade)
 
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --commit
 ```
 
 Filter by hardware platform:
 ```shell
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/TeknoParrot/" \
-  --systems teknoparrot \
-  --tp-include-platforms "Sega Nu,Sega RingEdge,Taito Type X2" --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/TeknoParrot/" --systems teknoparrot --tp-include-platforms "Sega Nu,Sega RingEdge,Taito Type X2" --commit
 ```
 
 > **Tip:** Remove `--commit` to preview what will be selected without downloading anything.
@@ -178,11 +149,7 @@ One of the most powerful ways to use Retro-Refiner is with symbolic links (`--li
 #     genesis/
 
 # Create the refined symlink set
-python retro-refiner.py \
-  -s /Games/archive \
-  -d /Games/refined \
-  --link \
-  --commit
+python retro-refiner.py -s /Games/archive -d /Games/refined --link --commit
 
 # Point your emulator at /Games/refined - clean and curated!
 # Your full archive at /Games/archive stays untouched.
@@ -192,29 +159,13 @@ python retro-refiner.py \
 
 ```shell
 # USA-only collection for your main setup
-python retro-refiner.py \
-  -s /Games/archive \
-  -d /Games/usa-only \
-  --region-priority "USA" \
-  --link \
-  --commit
+python retro-refiner.py -s /Games/archive -d /Games/usa-only --region-priority "USA" --link --commit
 
 # Japan RPGs for a specific project
-python retro-refiner.py \
-  -s /Games/archive/snes \
-  -d /Games/japan-rpgs \
-  --region-priority "Japan,USA" \
-  --include "*Fantasy*" --include "*Quest*" --include "*Saga*" \
-  --link \
-  --commit
+python retro-refiner.py -s /Games/archive/snes -d /Games/japan-rpgs --region-priority "Japan,USA" --include "*Fantasy*" --include "*Quest*" --include "*Saga*" --link --commit
 
 # Kid-friendly collection
-python retro-refiner.py \
-  -s /Games/archive \
-  -d /Games/kids \
-  --include "*Mario*" --include "*Kirby*" --include "*Yoshi*" --include "*Pokemon*" \
-  --link \
-  --commit
+python retro-refiner.py -s /Games/archive -d /Games/kids --include "*Mario*" --include "*Kirby*" --include "*Yoshi*" --include "*Pokemon*" --link --commit
 ```
 
 **Hard links vs symbolic links:**
@@ -281,10 +232,7 @@ brew install aria2        # macOS
 apt install aria2         # Linux
 
 # Download with 8 parallel connections
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
-  --parallel 8 \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" --parallel 8 --commit
 ```
 
 ### Fetch CD-based systems (Redump)
@@ -331,11 +279,7 @@ python retro-refiner.py -s "https://archive.org/download/your-collection-name/" 
 **Using command line arguments:**
 
 ```shell
-python retro-refiner.py \
-  -s "https://archive.org/download/sega_saturn/" \
-  --ia-access-key YOUR_ACCESS_KEY \
-  --ia-secret-key YOUR_SECRET_KEY \
-  --commit
+python retro-refiner.py -s "https://archive.org/download/sega_saturn/" --ia-access-key YOUR_ACCESS_KEY --ia-secret-key YOUR_SECRET_KEY --commit
 ```
 
 > **Note:** Archive.org URLs vary by collection. Browse to find the download directory URL ending in `/`.
@@ -348,32 +292,21 @@ python retro-refiner.py \
 
 ```shell
 # Prefer local ROMs, fill gaps from remote
-python retro-refiner.py \
-  -s /path/to/local/roms \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" \
-  --prefer-source /path/to/local/roms \
-  --commit
+python retro-refiner.py -s /path/to/local/roms -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Nintendo%20Entertainment%20System%20(Headered)/" --prefer-source /path/to/local/roms --commit
 ```
 
 ### Combine multiple remote sources
 
 ```shell
 # Fetch from multiple Myrient paths
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" --commit
 ```
 
 ### Update an existing collection with new releases
 
 ```shell
 # Your existing refined set + remote source for updates
-python retro-refiner.py \
-  -s /path/to/existing/refined \
-  -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" \
-  --prefer-source /path/to/existing/refined \
-  --commit
+python retro-refiner.py -s /path/to/existing/refined -s "https://myrient.erista.me/files/No-Intro/Sega%20-%20Mega%20Drive%20-%20Genesis/" --prefer-source /path/to/existing/refined --commit
 ```
 
 ---
@@ -387,20 +320,13 @@ python retro-refiner.py \
 python retro-refiner.py -s /path/to/roms --include "*Mario*" --commit
 
 # Multiple franchises
-python retro-refiner.py -s /path/to/roms \
-  --include "*Mario*" \
-  --include "*Zelda*" \
-  --include "*Metroid*" \
-  --commit
+python retro-refiner.py -s /path/to/roms --include "*Mario*" --include "*Zelda*" --include "*Metroid*" --commit
 
 # Exclude specific games
 python retro-refiner.py -s /path/to/roms --exclude "*Golf*" --exclude "*Tennis*" --commit
 
 # Combine include and exclude
-python retro-refiner.py -s /path/to/roms \
-  --include "*Mario*" \
-  --exclude "*Olympics*" \
-  --commit
+python retro-refiner.py -s /path/to/roms --include "*Mario*" --exclude "*Olympics*" --commit
 ```
 
 ### Filter by year
@@ -474,53 +400,27 @@ python retro-refiner.py -s /path/to/roms/nes --flat --commit
 
 ```shell
 # Game Boy family for a handheld device
-python retro-refiner.py \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" \
-  -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" \
-  -d /Volumes/Handheld/roms \
-  --playlists \
-  --commit
+python retro-refiner.py -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy/" -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Color/" -s "https://myrient.erista.me/files/No-Intro/Nintendo%20-%20Game%20Boy%20Advance/" -d /Volumes/Handheld/roms --playlists --commit
 ```
 
 ### Build a "best of" collection
 
 ```shell
 # Top Nintendo franchises only
-python retro-refiner.py \
-  -s /path/to/full/collection \
-  --include "*Mario*" \
-  --include "*Zelda*" \
-  --include "*Metroid*" \
-  --include "*Pokemon*" \
-  --include "*Kirby*" \
-  --include "*Donkey Kong*" \
-  -d /path/to/best-of \
-  --playlists \
-  --gamelist \
-  --commit
+python retro-refiner.py -s /path/to/full/collection --include "*Mario*" --include "*Zelda*" --include "*Metroid*" --include "*Pokemon*" --include "*Kirby*" --include "*Donkey Kong*" -d /path/to/best-of --playlists --gamelist --commit
 ```
 
 ### Retro-only collection (pre-2000)
 
 ```shell
-python retro-refiner.py \
-  -s /path/to/roms \
-  --year-to 1999 \
-  --systems nes snes genesis tg16 \
-  -d /path/to/retro \
-  --commit
+python retro-refiner.py -s /path/to/roms --year-to 1999 --systems nes snes genesis tg16 -d /path/to/retro --commit
 ```
 
 ### MAME arcade filtering
 
 ```shell
 # Filter MAME set by category
-python retro-refiner.py \
-  -s /path/to/mame/roms \
-  --systems mame \
-  --genres "platformer,shooter,puzzle" \
-  --commit
+python retro-refiner.py -s /path/to/mame/roms --systems mame --genres "platformer,shooter,puzzle" --commit
 
 # Exclude adult games
 python retro-refiner.py -s /path/to/mame/roms --no-adult --commit
