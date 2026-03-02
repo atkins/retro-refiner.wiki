@@ -98,6 +98,22 @@ year_from: 1985
 year_to: 1999
 
 # -----------------------------------------------------------------------------
+# Rating & Budget
+# -----------------------------------------------------------------------------
+
+# Keep only the top N rated games per system (uses LaunchBox ratings)
+# top: 50
+
+# Include unrated games after rated ones when using top-N
+# include_unrated: false
+
+# Maximum total ROMs to select across all systems
+# limit: 500
+
+# Maximum total size budget across all systems (e.g., 10G, 500M, 1.5T)
+# size: 10G
+
+# -----------------------------------------------------------------------------
 # DAT Options
 # -----------------------------------------------------------------------------
 
@@ -173,6 +189,15 @@ retroarch_playlists: /path/to/retroarch/playlists
 | `year_from` | int | none | Minimum year |
 | `year_to` | int | none | Maximum year |
 
+### Rating & Budget
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `top` | string/int | none | Top N rated games per system (or "10%") |
+| `include_unrated` | bool | false | Include unrated games with `--top` |
+| `limit` | int | none | Max total ROMs across all systems |
+| `size` | string | none | Max total size budget (e.g., "10G") |
+
 ### DAT Options
 
 | Option | Type | Default | Description |
@@ -242,6 +267,21 @@ playlists: true
 
 ```yaml
 link: true
+```
+
+### Size-Constrained Handheld
+
+```yaml
+size: 8G
+link: true
+playlists: true
+```
+
+### Top-Rated Collection
+
+```yaml
+top: 50
+include_unrated: false
 ```
 
 ### Nintendo Fan Collection

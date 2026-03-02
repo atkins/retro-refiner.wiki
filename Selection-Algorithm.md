@@ -14,6 +14,7 @@ The selection process follows these steps:
 6. **Score** - Rank candidates by quality
 7. **Select** - Choose the best ROM per game
 8. **Enrich** - CRC/DAT verification on selected ROMs only
+9. **Budget** - Apply `--top`, `--limit`, and `--size` constraints (if specified)
 
 ## Step 1: Scanning
 
@@ -297,3 +298,33 @@ Scoring: pokemon red version
 ```
 
 Check `_selection_log.txt` in each system folder for complete details.
+
+## Step 9: Budget Constraints
+
+After per-game selection, optional budget constraints are applied in order:
+
+### Top-N Rating Filter (`--top`)
+
+Filters each system's selection to the top N games by LaunchBox rating (or top N%). Unrated games are excluded unless `--include-unrated` is set.
+
+### Count Limit (`--limit`)
+
+Caps the total number of ROMs across all systems. Systems are processed alphabetically. Once the cumulative count reaches the limit, remaining systems are skipped.
+
+### Size Budget (`--size`)
+
+Caps the total selected size across all systems. For each system, selected ROMs are sorted by rating (highest first) and greedily added until the remaining budget is exhausted. Items too large to fit are skipped, and smaller items are tried next — this maximizes both quality and quantity within the budget.
+
+```
+Budget: 200 MB
+Rated order: Game C (50 MB, 4.8★), Game B (200 MB, 4.5★), Game D (150 MB, 3.0★), Game A (100 MB, 2.0★)
+
+Game C (50 MB) → fits (50 total) ✓
+Game B (200 MB) → won't fit (250 > 200) ✗
+Game D (150 MB) → fits (200 total) ✓
+Game A (100 MB) → won't fit (300 > 200) ✗
+
+Result: Game C + Game D = 200 MB
+```
+
+These constraints can be combined. For example, `--top 100 --size 20G` first limits each system to the top 100, then fits as many as possible into 20 GB.

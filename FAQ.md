@@ -107,6 +107,49 @@ Use `--include` with glob patterns:
 python retro-refiner.py --include "*Mario*" --include "*Zelda*"
 ```
 
+### How do I limit the total size of my collection?
+
+Use `--size` with a size budget:
+
+```shell
+# Fit everything into 10 GB
+python retro-refiner.py -s /roms --size 10G --commit
+
+# 500 MB for a small device
+python retro-refiner.py -s /roms --size 500M --commit
+```
+
+Higher-rated games (via LaunchBox ratings) are prioritized. Rating data is downloaded automatically.
+
+### How do I keep only the best-rated games?
+
+Use `--top` to filter by LaunchBox ratings:
+
+```shell
+# Top 50 per system
+python retro-refiner.py -s /roms --top 50 --commit
+
+# Top 10% per system
+python retro-refiner.py -s /roms --top 10% --commit
+```
+
+### How do I cap the total number of ROMs?
+
+Use `--limit`:
+
+```shell
+python retro-refiner.py -s /roms --limit 500 --commit
+```
+
+### Can I combine `--top`, `--limit`, and `--size`?
+
+Yes, they stack. `--top` filters per system first, then `--limit` caps the count, and `--size` caps the total size. For example:
+
+```shell
+# Top 100 per system, but no more than 20 GB total
+python retro-refiner.py -s /roms --top 100 --size 20G --commit
+```
+
 ## Technical
 
 ### Do I need to verify ROMs against DAT files?

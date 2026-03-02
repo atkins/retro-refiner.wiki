@@ -365,6 +365,31 @@ python retro-refiner.py -s /path/to/roms --exclude-protos --commit
 python retro-refiner.py -s /path/to/roms --include-unlicensed --commit
 ```
 
+### Rating and budget constraints
+
+```shell
+# Top 50 rated games per system (uses LaunchBox ratings)
+python retro-refiner.py -s /path/to/roms --top 50 --commit
+
+# Top 10% of each system
+python retro-refiner.py -s /path/to/roms --top 10% --commit
+
+# Top 100 per system, include unrated games to fill slots
+python retro-refiner.py -s /path/to/roms --top 100 --include-unrated --commit
+
+# Fit the best-rated ROMs into a 10 GB budget
+python retro-refiner.py -s /path/to/roms --size 10G --commit
+
+# 500 MB for a small device
+python retro-refiner.py -s /path/to/roms --size 500M --commit
+
+# Cap at 500 ROMs total across all systems
+python retro-refiner.py -s /path/to/roms --limit 500 --commit
+
+# Combine: top 100 per system, fitting into 20 GB
+python retro-refiner.py -s /path/to/roms --top 100 --size 20G --commit
+```
+
 ---
 
 ## Output Options
@@ -469,6 +494,9 @@ python retro-refiner.py --config /path/to/my-config.yaml --commit
 | Custom destination | `python retro-refiner.py -s SOURCE -d DEST --commit` |
 | Specific systems | `python retro-refiner.py -s SOURCE --systems nes snes --commit` |
 | Filter by name | `python retro-refiner.py -s SOURCE --include "*Mario*" --commit` |
+| Top rated games | `python retro-refiner.py -s SOURCE --top 50 --commit` |
+| Size budget | `python retro-refiner.py -s SOURCE --size 10G --commit` |
+| Limit ROM count | `python retro-refiner.py -s SOURCE --limit 500 --commit` |
 | Generate playlists | `python retro-refiner.py -s SOURCE --playlists --commit` |
 | Verbose output | `python retro-refiner.py -s SOURCE -v` |
 

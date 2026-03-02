@@ -224,6 +224,56 @@ python retro-refiner.py --year-to 1999
 
 ---
 
+## Rating & Budget Options
+
+### `--top N`
+Keep only the top N highest-rated games per system, using LaunchBox ratings. Can be an absolute number or a percentage.
+
+```shell
+# Top 50 rated games per system
+python retro-refiner.py --top 50
+
+# Top 10% of each system
+python retro-refiner.py --top 10%
+```
+
+Rating data is automatically downloaded from LaunchBox on first use.
+
+### `--include-unrated`
+When using `--top`, include unrated games after the rated ones (filling remaining slots).
+
+```shell
+python retro-refiner.py --top 50 --include-unrated
+```
+
+**Default:** Unrated games are excluded when using `--top`
+
+### `--limit N`
+Maximum total number of ROMs to select across all systems. Systems are processed alphabetically; once the limit is reached, remaining systems are skipped.
+
+```shell
+# Select at most 500 ROMs total
+python retro-refiner.py --limit 500
+```
+
+### `--size SIZE`
+Maximum total size budget across all systems (e.g., `10G`, `500M`, `1.5T`). ROMs are prioritized by LaunchBox rating — the highest-rated games that fit within the budget are selected. Accepts common suffixes: `K`, `M`, `G`, `T` (binary units, e.g., `1G` = 1,073,741,824 bytes).
+
+```shell
+# Fit into 10 GB
+python retro-refiner.py --size 10G
+
+# Fit into 500 MB (e.g., for a handheld with limited storage)
+python retro-refiner.py --size 500M
+
+# Combine with --top for rated + size-limited collection
+python retro-refiner.py --top 100 --size 20G
+```
+
+Rating data is automatically downloaded for `--size` to prioritize higher-rated games. If ratings are unavailable, items are kept in their default order.
+
+---
+
 ## Multi-Source Options
 
 ### `-s` (multiple)
